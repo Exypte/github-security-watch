@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-01",
+  "since": "2026-11-30T10:57:51.516343+00:00",
+  "summary": "### TL;DR\n- **OAuth/GitHub App callbacks:** Starting **February 1, 2027**, GitHub will reject OAuth authorization requests whose redirect URI contains a `#` fragment. If your callback URLs use fragments, fix them now. ([source](https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/))\n- **Code Quality settings:** Bugs caused org-level GitHub Code Quality settings to not take effect consistently. On September 24 and 29, 2026, GitHub corrected affected repositories to match admin settings. This may raise license, usage, and **GitHub Actions** charges. ([source](https://blog.github.com/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes/))\n- **npm Staged Publishing Plans:** Maintainers can now release a batch of staged package versions with a single 2FA approval. This avoids partially published monorepo releases. ([source](https://blog.github.com/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/))\n- **Code scanning alert assignment:** The docs now name `github-agentic-autofix[bot]`, not `copilot-swe-agent[bot]`, as the REST API assignee for assigning code scanning alerts to Copilot. ([source](https://github.com/github/docs/commit/d1673d7a7866610fa1cb84dc3c29f3534c3ae076))\n\n### Action required\n- **Remove URL fragments from OAuth/GitHub App callback URLs before February 1, 2027.**\n  - After that date, you can no longer register or use redirect URIs that contain fragments.\n  - Until then, app settings show a warning and users signing in see a caution message.\n  - Applies to github.com (Free, Team, Enterprise Cloud). It does not apply to GitHub Enterprise Server.\n  - [Source](https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/)\n- **Review Code Quality settings and billing.**\n  - Check your org-level Code Quality settings and your org or enterprise billing dashboard.\n  - The September 24/29, 2026 correction may have enabled Code Quality on more repositories, increasing charges including Actions usage.\n  - Code Quality remains opt-in. Affected admins or billing contacts were emailed.\n  - Applies to Team and Enterprise Cloud, including data residency.\n  - [Source](https://blog.github.com/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes/)\n- **Claude Opus 4.8 (fast) was deprecated on November 30, 2026** across all Copilot experiences.\n  - Update workflows and integrations to a supported model; the suggested alternative is the latest Claude Opus model.\n  - If you turned off the global default model enablement, enable the alternative through its model policy.\n  - [Source](https://blog.github.com/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/)\n- **Copilot for JetBrains no longer supports JetBrains IDEs 2025.2.** Upgrade to 2025.3 or later to keep receiving Copilot updates. ([source](https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/))\n- **Update scripts that assign code scanning alerts via the REST API.** The documented assignee is now `github-agentic-autofix[bot]`. ([source](https://github.com/github/docs/commit/d1673d7a7866610fa1cb84dc3c29f3534c3ae076))\n\n### Security improvements\n- **OAuth redirect URI hardening:** Redirect URIs with fragments are not part of the OAuth 2.0 spec (RFC 6749 \u00a73.1.2.3). A fragment can be used to intercept an authorization code or token during a redirect. ([source](https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/))\n- **npm batch approval (Staged Publishing Plans):**\n  - Bundles up to one staged version per package into a single batch, released under one 2FA approval.\n  - The approval is bound to the exact set of packages and versions shown when you approve.\n  - GitHub describes this as a step toward making staged publishing a viable mandatory fallback for monorepo publishers who use bypass-2FA granted access tokens.\n  - [Source](https://blog.github.com/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/)\n- **Copilot for JetBrains, Maven projects:** When you open or import a Maven project, automatic vulnerability checks once again send dependency coordinates to the GitHub Advisory Database. Be aware of this data flow. ([source](https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/))\n\n### Docs changes worth reading\n- **[Resolve code scanning alerts](https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts):** The REST API assignee for handing an alert to Copilot changed from `copilot-swe-agent[bot]` to `github-agentic-autofix[bot]`. ([commit](https://github.com/github/docs/commit/d1673d7a7866610fa1cb84dc3c29f3534c3ae076))\n- **[Trial GitHub Advanced Security](https://docs.github.com/en/code-security/tutorials/trialing-github-advanced-security/trial-advanced-security):** Temporary campaign criteria were reverted, so self-serve GHAS trial eligibility again requires:\n  - paying by credit card or PayPal,\n  - no previous GHAS purchase and no current paid license,\n  - 300 or fewer enterprise seats.\n\n  Invoice-paying customers are directed to Enterprise Sales. The page still says payment method doesn't affect trial eligibility, which appears inconsistent with the new criteria. ([commit](https://github.com/github/docs/commit/ed4e21f25c0b3e9fcf2579ed7e35ad21bbe4c642))\n- **Liquid `raw` tag fixes:** These are rendering fixes only, with no change in guidance. `${{ }}` expressions are now wrapped so they display correctly in examples on these pages ([commit](https://github.com/github/docs/commit/872a25a87f9d4797a7bbaff09fafa990ba16f98a)):\n  - [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) (`registry_package`)\n  - [Remove access to public registries](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/remove-access-to-public-registries) (Dependabot NuGet secrets)\n  - [Use the dependency submission API](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/use-dependency-submission-api) (sbom-tool)",
+  "note": null,
+  "changelog": [
+    {
+      "title": "Deprecating redirect URI fragments for OAuth and GitHub Apps",
+      "url": "https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/",
+      "published": "2026-11-30T23:04:03+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment. If your app\u2019s callback URL includes a fragment, remove it now to avoid disruption. Redirect URIs with fragments aren\u2019t part of the OAuth 2.0 specification ( RFC 6749 section 3.1.2.3 compliance) and introduce a security risk, since a fragment can be used to intercept an authorization code or token during a redirect. If your GitHub App or OAuth app registers a callback URL containing a # fragment, you\u2019re affected by these changes. After the enforcement of the deprecation, developers will no longer be able to register or use a redirect URI that contains a URL fragment. In the meantime, you\u2019ll see a warning in your app\u2019s settings, and users signing in through your app will see a caution message. These changes apply to github.com across the Free, Team, and Enterprise Cloud plans and are not applicable to GitHub Enterprise Server. Learn more about user authorization callback URLs in GitHub Apps and OAuth apps . The post Deprecating redirect URI fragments for OAuth and GitHub Apps appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Claude Opus 4.8 (fast) deprecated on November 30, 2026",
+      "url": "https://blog.github.com/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/",
+      "published": "2026-11-30T21:12:27+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "As of today, November 30, 2026, we have deprecated Claude Opus 4.8 (fast) across all GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions). This change follows Anthropic\u2019s decision to end access to the model. Claude Opus 4.8 (fast) is no longer available in the Copilot model picker. Model Deprecation date Suggested alternative Claude Opus 4.8 (fast) 2026-11-30 Latest Claude Opus model Please update your workflows and integrations to use a supported model. Under default model enablement, the suggested alternative is automatically enabled for Copilot Enterprise and Copilot Business customers unless an administrator has turned off the global default or explicitly disabled the model. If you\u2019ve turned off the global default, you can enable access to the alternative model through its model policy in Copilot settings. Once enabled, users will see the model in the Copilot Chat model selector in supported GitHub Copilot experiences. No action is required to remove the deprecated model. GitHub Enterprise customers with questions or concerns are encouraged to reach out to their account manager for further assistance. Share your feedback To learn more about the models available in Copilot, see our documentation on models and get started with Copilot today. Join the GitHub Community to share your feedback. The post Claude Opus 4.8 (fast) deprecated on November 30, 2026 appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Automation and more in GitHub Copilot for JetBrains",
+      "url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+      "published": "2026-11-30T19:59:59+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "This update brings automation, more model options, and expanded change review to GitHub Copilot for JetBrains. It also makes settings easier to navigate and chat sessions more reliable. What\u2019s new Automation (Preview) In Copilot for JetBrains, you can now create automated tasks and run them on a regular schedule. More model options for Copilot agent You can set up Microsoft Foundry and Azure OpenAI models in Copilot agent and select a thinking effort. Custom agents now automatically use the first available model from their preferred list. Continue your GitHub Copilot app sessions in IntelliJ IDEA When you open a session from the Copilot app, IntelliJ IDEA takes you directly to that session so you can pick up where you left off. User experience enhancements Copilot Fusion in inline chat shows clearer model and token details and has a more reliable model picker. Models set as the organization default show an org default label. Voice dictation settings have a wider microphone picker and clearer device and language details. The settings page now groups options into dedicated pages. The view for completed thinking and subagent activity opens at the start and remembers your scroll position when you return. Plugin update prompts include a View release notes link so you can review changes before updating. Slash-command suggestions use distinct icons for commands and skills. Search now uses fuzzy matching, and the # picker filters as you type, just like the @ and / pickers. Quality improvements This update fixes issues that could delete saved chat history, stall large sessions during resume, or block sign-in behind an HTTPS proxy. It also makes background-agent file changes easier to track and restores unread indicators for cloud sandbox replies that finish after you navigate away. Changed The built-in JetBrains MCP server integration is now generally available in JetBrains IDEs 2026.1 and later. When you open or import a Maven project, automatic vulnerability checks again send dependency coordinates to the GitHub Advisory Database. Deprecation GitHub Copilot no longer supports JetBrains IDEs 2025.2. Upgrade to 2025.3 or later to continue receiving Copilot updates. Try it out Install or update to the latest version of the GitHub Copilot plugin and share your feedback. Your input is invaluable in helping us refine and improve the product. Share your feedback Your feedback drives improvements. You can share your experience in the following channels: In-product feedback : Use the feedback options within your IDE. Feedback repository : Share your thoughts in the GitHub Copilot for JetBrains IDEs issues . The post Automation and more in GitHub Copilot for JetBrains appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "GitHub Code Quality enablement and disablement fixes",
+      "url": "https://blog.github.com/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes/",
+      "published": "2026-11-30T19:41:45+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "We\u2019ve fixed bugs that prevented your organization-level GitHub Code Quality settings from consistently taking effect across repositories. These bugs could leave Code Quality running and incurring charges after you turned it off or prevent it from running where you turned it on. These fixes apply on github.com for organizations on GitHub Team and GitHub Enterprise Cloud, including enterprises with data residency. On September 24th and 29th, 2026, we updated affected repositories to match your administrators\u2019 existing settings. Code Quality remains opt-in; this correction doesn\u2019t enable it by default. If these issues affected your account, we\u2019ve emailed your administrators or billing contacts with more details. If this correction enabled Code Quality on additional repositories in your account, your license and usage-based charges may increase. This includes GitHub Actions usage. Review your organization-level Code Quality settings and check usage and charges in your organization or enterprise billing dashboard. For billing details, see Code Quality billing . For questions about affected repositories or related charges, contact GitHub Support . The post GitHub Code Quality enablement and disablement fixes appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "npm batch approval releases for staged packages",
+      "url": "https://blog.github.com/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
+      "published": "2026-11-30T17:36:51+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "npm\u2019s Staged Publishing Plans let package maintainers bundle multiple staged versions\u2014up to one version per package\u2014into a single grouped batch and release them together under one two-factor authentication (2FA) approval. Instead of approving each version separately, a multi-package monorepo release now requires just one approval, bound to the exact set of packages and versions shown at the time of approval. Previously, staged publishing issued a 2FA challenge per release, so releasing many packages at once meant one challenge per package and version. This also created a window where some packages were published while their dependent siblings weren\u2019t yet, which could break installs mid-release. Publishing Plans enables coordinating an entire batch as a single release. This capability is also a step toward making staged publishing a viable mandatory fallback for monorepo publishers who use bypass-2FA granted access tokens. To learn more, see Staged publishing for npm packages in the npm documentation. Join the discussion within GitHub Community . The post npm batch approval releases for staged packages appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "3421f75d5e87feaf828182081a02725b6c43ba24",
+      "title": "Fix grammar and typos across 10 articles (#47140)",
+      "url": "https://github.com/github/docs/commit/3421f75d5e87feaf828182081a02725b6c43ba24",
+      "date": "2026-12-01T14:28:41Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-license-policies.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-license-policies",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -142,7 +142,7 @@ Changes to the license policy emit events to the audit log. These events are use\n \n ### License compliance API\n \n-There are several REST API endpoints for managing license compliance policy. You can use the API to programatically back up and restore your enterprise policy and to query whether a list of packages would create any policy violations if they were included in a repository's dependencies. In addition, operations on license compliance closure requests can generate webhook events when a request is created, receives a response, or is cancelled.\n+There are several REST API endpoints for managing license compliance policy. You can use the API to programmatically back up and restore your enterprise policy and to query whether a list of packages would create any policy violations if they were included in a repository's dependencies. In addition, operations on license compliance closure requests can generate webhook events when a request is created, receives a response, or is cancelled.\n \n For details about the enterprise policy management API, see [AUTOTITLE](/rest/dependency-graph/). For more about the package check API, see [AUTOTITLE](/rest/repos#package-checks). For more about webhooks, see [AUTOTITLE](/webhooks/webhook-events-and-payloads).\n "
+        }
+      ]
+    },
+    {
+      "sha": "872a25a87f9d4797a7bbaff09fafa990ba16f98a",
+      "title": "Wrap unwrapped GitHub Actions/Dependabot expressions in Liquid raw tags (#47138)",
+      "url": "https://github.com/github/docs/commit/872a25a87f9d4797a7bbaff09fafa990ba16f98a",
+      "date": "2026-12-01T12:25:59Z",
+      "files": [
+        {
+          "path": "content/actions/reference/workflows-and-actions/events-that-trigger-workflows.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -923,7 +923,7 @@ on:\n > ```yaml\n > jobs:\n >     job_name:\n->         if: ${{ github.event.registry_package.package_version.container_metadata.tag.name != '' }}\n+>         if: {% raw %}${{ github.event.registry_package.package_version.container_metadata.tag.name != '' }}{% endraw %}\n > ```\n \n Runs your workflow when activity related to {% data variables.product.prodname_registry %} occurs in your repository. For more information, see [{% data variables.product.prodname_registry %} Documentation](/packages)."
+        },
+        {
+          "path": "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/remove-access-to-public-registries.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/remove-access-to-public-registries",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -268,8 +268,8 @@ registries:\n   nuget-example:\n     type: nuget-feed\n     url: https://nuget.example.com/v3/index.json\n-    username: ${{ secrets.USERNAME }}\n-    password: ${{ secrets.PASSWORD }}\n+    username: {% raw %}${{ secrets.USERNAME }}{% endraw %}\n+    password: {% raw %}${{ secrets.PASSWORD }}{% endraw %}\n   public:\n     type: nuget-feed\n     url: https://api.nuget.org/v3/index.json"
+        },
+        {
+          "path": "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/use-dependency-submission-api.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/use-dependency-submission-api",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -70,7 +70,7 @@ jobs:\n       run: |\n         curl -Lo $RUNNER_TEMP/sbom-tool https://github.com/microsoft/sbom-tool/releases/latest/download/sbom-tool-linux-x64\n         chmod +x $RUNNER_TEMP/sbom-tool\n-        $RUNNER_TEMP/sbom-tool generate -b . -bc . -pn ${{ github.repository }} -pv 1.0.0 -ps OwnerName -nsb https://sbom.mycompany.com -V Verbose\n+        $RUNNER_TEMP/sbom-tool generate -b . -bc . -pn {% raw %}${{ github.repository }}{% endraw %} -pv 1.0.0 -ps OwnerName -nsb https://sbom.mycompany.com -V Verbose\n     - uses: {% data reusables.actions.action-upload-artifact %}\n       with:\n         name: sbom"
+        }
+      ]
+    },
+    {
+      "sha": "d1673d7a7866610fa1cb84dc3c29f3534c3ae076",
+      "title": "Update bot name for assigning alerts in API (#64902)",
+      "url": "https://github.com/github/docs/commit/d1673d7a7866610fa1cb84dc3c29f3534c3ae076",
+      "date": "2026-11-30T15:03:41Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -75,7 +75,7 @@ One assignment creates one agent session and one pull request for the selected a\n \n {% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request.\n \n-You can also assign an alert with the REST API. Set the alert's assignee to `copilot-swe-agent[bot]`. See [AUTOTITLE](/rest/code-scanning/code-scanning#update-a-code-scanning-alert).\n+You can also assign an alert with the REST API. Set the alert's assignee to `github-agentic-autofix[bot]`. See [AUTOTITLE](/rest/code-scanning/code-scanning#update-a-code-scanning-alert).\n \n {% endif %}\n "
+        }
+      ]
+    },
+    {
+      "sha": "ed4e21f25c0b3e9fcf2579ed7e35ad21bbe4c642",
+      "title": "[DO NOT MERGE BEFORE NOV 30] - Revert temporary GHAS trial campaign criteria (#64646)",
+      "url": "https://github.com/github/docs/commit/ed4e21f25c0b3e9fcf2579ed7e35ad21bbe4c642",
+      "date": "2026-11-30T14:38:25Z",
+      "files": [
+        {
+          "path": "content/code-security/tutorials/trialing-github-advanced-security/trial-advanced-security.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/tutorials/trialing-github-advanced-security/trial-advanced-security",
+          "additions": 5,
+          "deletions": 1,
+          "patch": "@@ -39,11 +39,15 @@ Your payment method does not affect whether you can start a trial. However, you\n To set up a trial of {% data variables.product.prodname_GHAS %} using this method, you must meet the following criteria:\n \n * You are an owner of an enterprise account. See [AUTOTITLE](/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/enterprise-accounts).\n+* You pay by credit card or PayPal.\n+* You have not previously purchased {% data variables.product.prodname_GHAS %} and do not currently have a paid license.\n * You are not already using metered billing for {% data variables.product.prodname_GHAS %}.\n * If you have had a previous {% data variables.product.prodname_GHAS %} trial, you have had no more than one previous trial. That trial ended at least 180 days ago.\n+* Your enterprise has 300 or fewer seats.\n \n > [!TIP]\n-> **No enterprise account?** Start a trial of {% data variables.product.prodname_ghe_cloud %} with {% data variables.product.prodname_GHAS %}. See [AUTOTITLE](/enterprise-cloud@latest/admin/overview/setting-up-a-trial-of-github-enterprise-cloud).\n+> * **No enterprise account?** Start a trial of {% data variables.product.prodname_ghe_cloud %} with {% data variables.product.prodname_GHAS %}. See [AUTOTITLE](/enterprise-cloud@latest/admin/overview/setting-up-a-trial-of-github-enterprise-cloud).\n+> * **Pay by invoice:** Contact {% data variables.contact.contact_enterprise_sales %} to arrange a trial.\n \n {% endif %}\n "
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-01T18:32:16.495000+00:00"
+}
