@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-02",
+  "since": "2026-12-01T18:32:16.495000+00:00",
+  "summary": "### TL;DR\n- **`pull_request_target` is now blocked by default in affected public repos (from December 2, 2026)** unless a GitHub Actions event policy explicitly allows it. Check Policy insights for blocked runs now. ([source](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/))\n- **Usage report columns have shifted.** A new `user_id` column sits next to `username`, so every later column moved one position right. Scripts that parse by column position will break. ([source](https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/))\n- **Upcoming deadlines:**\n  - January 1, 2027: the billing usage report API is limited to 24 months of data.\n  - January 5, 2027: new org and enterprise platform limits take effect.\n  - January 12, 2027: Copilot targeted model rules are removed.\n\n### Action required\n- **`pull_request_target` enforcement (effective December 2, 2026).** This applies to affected public repos on GitHub Free, Team, and Enterprise Cloud. Private and internal repos aren't affected, and event policies you've already configured still apply. ([source](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/))\n  - Review Policy insights for blocked workflow runs.\n  - Move workflows to `pull_request` where appropriate.\n  - If a workflow truly needs `pull_request_target`, create or update an event policy that allows it. You can scope the policy to specific workflow files. Only do this after confirming the workflow won't run untrusted PR code with access to secrets or a privileged token.\n- **Usage report `user_id` column (effective now).** This affects the detailed, AI, and premium request usage reports, including REST API exports. The summarized report hasn't changed. ([source](https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/))\n  - Update tooling to read columns by header name, not position.\n  - Usage from different deleted accounts now appears on separate rows.\n  - Totals you sum yourself may differ slightly in the last decimal places, because each row is rounded separately.\n- **Billing usage report API retention (January 1, 2027).** The \"Get billing usage report\" endpoints will return only the past 24 months of data. Export anything older before that date. This applies to all plans, including GitHub Enterprise Cloud with data residency. ([source](https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/))\n- **Platform limits (January 5, 2027).** These apply to github.com Free, Team, and Enterprise Cloud, plus ghe.com. They do not apply to GitHub Enterprise Server. ([source](https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/))\n\n  | Capability | Soft limit | Hard limit |\n  |---|---|---|\n  | Users per org | 25k | 50k |\n  | Teams per org | 25k | 50k |\n  | Orgs per enterprise | 500 | 1,000 |\n  | Users per enterprise | 50k | 100k |\n\n  - At the hard limit, nothing is deleted, but actions that increase usage, such as adding a member or creating an org, may be blocked.\n  - Orgs and enterprises already above the limits may be assigned custom limits.\n- **Copilot targeted organization model rules are being retired.** ([source](https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/))\n  - Since December 1, 2026, enterprises that don't already use these rules can't start using them.\n  - On January 12, 2027, GitHub will auto-migrate remaining rules into org and enterprise model settings, then delete all rules.\n  - To control the outcome yourself, migrate before that date.\n  - If you use enterprise teams mode, your rules have no effect today and no action is needed.\n\n### Security improvements\n- **Secure-by-default `pull_request_target`.** Fork-triggered workflows can no longer run with base-repo secrets in affected public repos unless you explicitly allow it through an event policy. This reduces the risk of secret exposure and pipeline compromise. ([source](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/))\n- **`user_id` in usage reports.** The new column, which also covers bot accounts, lets you:\n  - match usage rows to audit log events,\n  - track users across username changes,\n  - attribute usage from deleted accounts. ([source](https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/))\n- **Platform limit audit entries.** Audit logs will record when soft and hard limits are reached. ([source](https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/))\n\n### Docs changes worth reading\n- **[Control workflow execution](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution)** ([commit](https://github.com/github/docs/commit/e9bc1c3b5eb8086dd583c80955c54d10173fabdb)). This page covers policy targeting by repo visibility, deployment status, or custom property. The guidance on \"deployment status\" now appears only on doc versions that support the virtual registry. That guidance says deployment status comes from the org's virtual registry and requires uploading deployment records, with a link to the linked artifacts docs. Policy guidance is otherwise unchanged. If deployment status doesn't appear on your doc version, that targeting option may not apply to you.",
+  "note": null,
+  "changelog": [
+    {
+      "title": "Per-model token breakdown in the AI usage REST API",
+      "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "published": "2026-12-02T18:22:05+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now get a per-model breakdown of the tokens behind your AI credits from the GitHub REST API. The following AI credit usage endpoints return token counts: Enterprise: GET /enterprises/{enterprise}/settings/billing/ai_credit/usage Organization: GET /organizations/{org}/settings/billing/ai_credit/usage User: GET /users/{username}/settings/billing/ai_credit/usage Each usage item includes six raw token counts, without pricing or discount adjustments: tokenInput : Input tokens sent to the model tokenOutput : Output tokens generated by the model tokenImageInput : Image input tokens sent to the model tokenImageOutput : Image output tokens generated by the model tokenCacheRead : Cached tokens read by the model tokenCacheWrite : Tokens written to the cache, excluding extended cache creation The counts use the same definitions as the AI usage report, so you can pull token detail into your own dashboards and tools without downloading a report. They also respect the endpoints' existing filters, such as time period, user, and model. If you already use the enterprise, organization, or user endpoints, the new fields appear in your responses with no changes to permissions. Token counts are available to admins on Copilot Business and Copilot Enterprise, and to anyone on Copilot for individuals. Token counts generally start with usage on December 1, 2026. Customers with early access may have partial data from before that date. For periods before capture starts, token fields return 0 . To see token detail for earlier usage, download the AI usage report from the AI usage page in your billing settings. For more information, see the billing usage REST API documentation for enterprises and the billing usage REST API documentation for organizations and personal accounts . The post Per-model token breakdown in the AI usage REST API appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Billing usage report API limited to the past 24 months",
+      "url": "https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/",
+      "published": "2026-12-02T16:31:54+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Starting January 1, 2027, the Get billing usage report REST API endpoints return only data from the past 24 months. This matches the retention of the other billing usage report endpoints, such as the AI credit and premium request usage reports. This affects users and organizations on all plans, and enterprises on GitHub Enterprise Cloud, including those with data residency. If you need usage data older than 24 months, export it from these endpoints before January 1, 2027. The post Billing usage report API limited to the past 24 months appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Usage reports now include a user ID column",
+      "url": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/",
+      "published": "2026-12-02T16:07:21+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Usage reports that include a username column now include a user_id column next to it. The column contains the ID of the account that generated the usage, including bot accounts, and it's empty for usage that isn't tied to an account. You can use it to: Identify usage from deleted accounts, which have an empty username . Follow a user's usage after they change their username. Match report rows to events in your audit log. This change applies to the detailed usage report, the AI usage report, and the premium request usage report, including exports you create with the GitHub REST API. The summarized usage report hasn't changed. These changes apply to all GitHub Enterprise Cloud account types and standalone organizations on GitHub Team. Every column after username has moved one position to the right. If your scripts or tools read these reports by column position, update them to read columns by header name. Usage from different deleted accounts now appears on separate rows instead of combined in one row with an empty username . We calculate amounts the same way, but because we round each row separately, totals you add up from the report may differ slightly in the last decimal places. To learn more, see Usage report fields . The post Usage reports now include a user ID column appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "pull_request_target enforcement begins December 2",
+      "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+      "published": "2026-12-02T13:44:10+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Starting Wednesday, December 2, 2026, GitHub Actions will block pull_request_target workflows by default in affected public repositories unless an applicable GitHub Actions event policy explicitly allows them. This is a reminder of the change we announced on November 2 . The enforcement date hasn't changed. Workflows triggered by pull_request_target run in the base repository's context and can access its secrets. Running untrusted code from a fork in that context can expose secrets or compromise your build pipeline. Private and internal repositories aren't affected, and an applicable event policy you've already configured still applies. If you maintain workflows that respond to pull requests from forks, check Policy insights for blocked workflow runs. Update affected workflows to use a safer event, such as pull_request , where appropriate. If a workflow requires pull_request_target , create or update an applicable GitHub Actions event policy to explicitly allow it. You can scope the policy to specific workflow files. Only allow the event after confirming your workflow won't execute untrusted pull request code with access to secrets or a privileged token. This change will apply to affected public repositories on GitHub Free, GitHub Team, and GitHub Enterprise Cloud. For details, see the default policy for pull_request_target and how to configure event policies and view policy insights . The post pull_request_target enforcement begins December 2 appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Targeted organization model rules are closing down",
+      "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+      "published": "2026-12-01T22:10:45+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "We are closing down the preview of targeted organization model rules for Copilot Business and Copilot Enterprise on github.com and GHE.com. Support for Copilot targeted model rules ends on January 12, 2027. Key dates December 1, 2026: Enterprises that do not use targeted model rules cannot start using them. January 12, 2027: GitHub migrates any remaining rules and removes the feature. What GitHub will do on January 12, 2027 We have designed a migration so that your users keep access to the same models without disruption. For each rule that enables a model, GitHub sets that model to Enabled in each organization that the rule names. If your enterprise disables that model, GitHub also sets the enterprise setting to \"Let organizations decide\" and sets the model to Disabled in all other organizations. GitHub then removes all rules, including rules that make a model optional. To migrate yourself before January 12, 2027, set the model in each organization's model settings or change your enterprise model settings. Then delete your rules. If your enterprise uses enterprise teams mode preview for model policy, your targeted model rules have no effect today. You do not need to take any action. You can migrate previously existing rules yourself only if you turn off enterprise teams mode before January 12, 2027. On that date, GitHub removes these rules. If you turn off enterprise teams mode after that date, we make a best-effort restoration of model access for your users. Learn more about Copilot model policy . The post Targeted organization model rules are closing down appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Upcoming GitHub platform limits protect the customer experience",
+      "url": "https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/",
+      "published": "2026-12-01T21:10:28+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Starting January 5, 2027 , GitHub will introduce platform limits for key enterprise and organization capabilities. These limits are intended to help maintain platform stability, availability, and performance. GitHub is committed to keeping our platform secure while delivering reliable experiences our customers expect. As platform usage grows, these boundaries help prevent edge cases that can impact platform reliability and scale for all our customers. Limits taking effect Capability Soft limit Hard limit Users per organization 25,000 50,000 Teams per organization 25,000 50,000 Organizations per enterprise (GitHub Enterprise Cloud) 500 1,000 Users per enterprise (GitHub Enterprise Cloud) 50,000 100,000 How the limits work As an organization or enterprise approaches a soft limit, administrators will see in-product banners and receive email notifications with guidance. At a hard limit, existing organizations, users, teams, and resources are not deleted, but actions that would increase usage such as adding a member or creating an organization may be blocked until usage is below the applicable limit. Audit logs record entries when soft and hard limits are reached, so you have a clear record of when thresholds were hit. For organizations and enterprises that are already above the standard limits when these changes take effect, GitHub may assign custom limits based on their current usage. For customers beyond these limits, your account team will work with you to ensure your usage continues undisrupted. These changes apply to github.com across the Free, Team, and Enterprise Cloud plans as well as data resident ghe.com Enterprise Cloud plans and are not applicable to GitHub Enterprise Server. For more information, see the documentation for enterprise and organization team limits . The post Upcoming GitHub platform limits protect the customer experience appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "The GitHub command palette, rebuilt",
+      "url": "https://blog.github.com/changelog/2026-12-01-a-rebuilt-command-palette-is-now-generally-available/",
+      "published": "2026-12-01T20:08:10+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "GitHub's command palette has been rebuilt from the ground up, and it's now generally available. After five years in feature preview, the rebuilt palette brings keyboard-first navigation and search to everyone, along with fixes for long-standing accessibility barriers. If you've relied on repeated clicks through menus to find a repository, issue, or pull request, the command palette gives you a faster, keyboard-driven alternative that keeps your hands on the keys. The rebuild also addresses accessibility blockers that made the previous version difficult to use with a screen reader or keyboard alone. With the rebuilt command palette, you can: Navigate and search across repositories, users, organizations, issues, pull requests, files, projects, discussions, and teams. Switch into command mode ( > ) to change your theme, create issues or repositories, and perform other actions without leaving the keyboard. Copy a result's URL, open a result in a new tab, or scope your search to a repository, owner, or all of GitHub. Customize the keyboard shortcuts used to open the command palette. Open the command palette from anywhere on GitHub.com with Ctrl + K (Windows/Linux) or Command + K (Mac). Learn more about using the GitHub Command Palette , including how to customize your shortcuts. If you have any questions or feedback, leave a comment in our Community discussion . The post The GitHub command palette, rebuilt appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "e9bc1c3b5eb8086dd583c80955c54d10173fabdb",
+      "title": "Hide the linked artifacts bullet where that page doesn't exist (#64912)",
+      "url": "https://github.com/github/docs/commit/e9bc1c3b5eb8086dd583c80955c54d10173fabdb",
+      "date": "2026-12-01T23:18:23Z",
+      "files": [
+        {
+          "path": "content/actions/how-tos/administer/control-workflow-execution.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution",
+          "additions": 2,
+          "deletions": 0,
+          "patch": "@@ -34,7 +34,9 @@ For each policy you define, think about:\n \n 1. **Which organizations or repositories** your protection will target. For example, open source repositories may need tighter restrictions on who can trigger workflows. You can target repositories by factors like visibility, deployment status, or custom property.\n \n+   {% ifversion virtual-registry %}\n    * Deployment status comes from an organization's {% data variables.product.virtual_registry %}. If this is an important factor, make sure you're uploading deployment records when an artifact is deployed. See [AUTOTITLE](/code-security/concepts/supply-chain-security/linked-artifacts).\n+   {% endif %}\n    * To create and assign custom properties, see [AUTOTITLE](/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization).\n \n 1. **Which workflows** will be protected. For example, workflows that deploy production code might need a certain level of protection, but less sensitive automations may not need the same level of protection. You can scope policies to specific workflow paths or required workflows."
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-02T23:46:57.534928+00:00"
+}
