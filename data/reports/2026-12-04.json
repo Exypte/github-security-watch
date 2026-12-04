@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-04",
+  "since": "2026-12-02T23:46:57.534928+00:00",
+  "summary": "### TL;DR\n- **Copilot server-to-server authentication is now generally available.** Copilot SDK services and agents can authenticate with short-lived GitHub App installation tokens instead of a signed-in user's credentials. ([source](https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/))\n- **Copilot code review can now flag vulnerable or non-compliant dependencies** in the pull request that adds them. This is in public preview and off by default. ([source](https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/))\n- **SHA-256 Git repositories are in public preview** as a more secure alternative to SHA-1, for new repositories only. ([source](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/))\n- **ARC docs now use `scaleSetLabels`** instead of `runnerScaleSetLabels` in `values.yaml`. ([source](https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow))\n\n### Action required\nNothing this time. No deprecations or dated deadlines were announced. Some changes only need action if you adopt them:\n- **ARC users:** the docs now name `scaleSetLabels` as the `values.yaml` key for runner scale set labels. If your config uses `runnerScaleSetLabels`, check it against your ARC chart version. ([source](https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow))\n- **If you create SHA-256 repositories:**\n  - Use Git 2.30 or later.\n  - Confirm that other Git implementations you use (e.g., libgit2) support SHA-256.\n  - Update tooling that reads object IDs from APIs or webhooks so it handles both 40- and 64-character IDs.\n  - A repository's hash algorithm can't be changed after creation. ([source](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/))\n- **If your enterprise MCP allowlist lists connectors individually** (rather than with a wildcard), admins must add the 17 new Copilot connectors before users can use them. ([source](https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/))\n\n### Security improvements\n- **Copilot server-to-server auth (GA)**\n  - Services use short-lived GitHub App installation tokens, so no user credentials are involved.\n  - Usage is attributed to the organization where the app is installed, and that organization's model policies, budgets, and spending controls still apply.\n  - Owners can see app-attributed usage in AI usage CSV reports.\n  - Owners can revoke access by suspending or uninstalling the app.\n  - Existing public preview setups need no changes. ([source](https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/))\n- **Copilot code review dependency scans (public preview)**\n  - **Vulnerability scan:** checks added or updated packages against GitHub-reviewed advisories in the GitHub Advisory Database. Comments name the advisories, their severity, and the first patched version when one exists. Low-severity advisories aren't reported.\n  - **License scan:** compares licenses against a built-in set of commonly allowed licenses, not your enterprise license policy. Packages without license info aren't flagged. The scan doesn't run on branches where a ruleset requires its results before merging.\n  - **Turning it on:** both scans are off by default. Enable them under Settings \u2192 Copilot \u2192 Code review; a repository's setting overrides its organization's default.\n  - **Cost and plans:** the scans add to the AI credits a review uses and require Copilot Pro, Pro+, Max, Business, or Enterprise. ([source](https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/))\n- **SHA-256 repositories (public preview)**\n  - Available on github.com and GHE Cloud with data residency.\n  - Choose the hash algorithm at creation in the web UI or via the API.\n  - Existing repositories stay on SHA-1.\n  - A REST endpoint reports which hash algorithm a repository uses.\n  - The change addresses SHA-1 weaknesses such as the SHAttered attack. ([source](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/))\n- **New Copilot connectors (public preview)**\n  - Includes a Semgrep connector for scanning code for security issues, plus Azure DevOps (pipelines, repos) and others.\n  - Connectors are GitHub-verified MCP servers.\n  - On Copilot Business or Enterprise, an admin must enable the Editor preview features policy. ([source](https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/))\n- **Pull request Overview page (public preview)**\n  - Maintainers can block or unblock the PR author from the sidebar.\n  - Author badges show the author's relationship to the repository, such as First-time contributor.\n  - The Activity panel shows when Copilot and other automated reviewers comment or approve. ([source](https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/))\n\n### Docs changes worth reading\n- **Use ARC in a workflow:** the label configuration key changed from `runnerScaleSetLabels` to `scaleSetLabels` in the text and the YAML example. ([docs](https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow), commits [28c4c88](https://github.com/github/docs/commit/28c4c8872bf77e11d2a9e33a6c0c52718c7930ad), [0c4b12e](https://github.com/github/docs/commit/0c4b12e4bc845b840163658e115b23cb041a6b1d))\n- **End-of-life runtime versions replaced in Actions examples:** Node.js `14` became `24`, and Python `3.7` became `3.12`. If you copied workflows from these pages, check whether they still pin the old versions. ([commit](https://github.com/github/docs/commit/6df4d01f8e8fb1fb0512441818e1f1b54c3edf12))\n  - [Use GitHub-hosted runners](https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners)\n  - [Use larger runners](https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-larger-runners)\n  - [Migrate from Azure Pipelines](https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-azure-pipelines)\n  - [Migrate from Travis CI](https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-travis-ci)",
+  "note": null,
+  "changelog": [
+    {
+      "title": "GitHub Copilot server-to-server authentication is now generally available",
+      "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "published": "2026-12-04T01:29:34+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Server-to-server authentication for GitHub Copilot is now generally available. Introduced in public preview in October , this capability lets services and agents built with the Copilot SDK use short-lived GitHub App installation tokens to make requests on behalf of an organization without relying on a signed-in user\u2019s credentials. Usage is attributed and billed to the organization where the app is installed. Your organization\u2019s model policies, budgets, and spending controls continue to apply. Organization owners can identify app-attributed usage in AI usage CSV reports and stop an app\u2019s access by suspending or uninstalling it. If you\u2019re already using the public preview, no changes to your existing setup are required. To get started, see server-to-server authentication for the Copilot SDK and managing GitHub App access to your organization\u2019s Copilot . The post GitHub Copilot server-to-server authentication is now generally available appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Pull request Overview updates for comments and reviews",
+      "url": "https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/",
+      "published": "2026-12-04T00:30:02+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now update branches, manage the merge queue, and scan comments and reviews more easily on the pull request Overview page . \ud83d\udd00 Update your branch and manage the merge queue Update an out-of-date branch from the pull request header. Click the Queued badge at the top left, then select Remove from queue . \ud83d\udcac Catch up on comments and reviews Preview comment replies and mentions by hovering over the comments section in the pull request readiness summary. Colored borders make approvals and change requests easier to spot. \ud83d\udd27 Fixes and restored behavior Review readiness and merge confirmation The readiness summary shows review requests for your teams and tells you when merge permissions are the only blocker. After you switch merge methods, the confirmation dialog shows the selected method's default commit message. Reviewers, assignees, and authors Opening a link to a review reply takes you straight to the expanded thread. Post comments with Ctrl + Enter on Windows and Linux or Cmd + Enter on macOS. Submitted reviews show replies to existing comment threads alongside new inline comments from the same review. The Activity side panel shows when Copilot and other automated reviewers leave comments or approve changes. See who's involved and manage collaboration Hover over a requested team in Reviewers to preview the team details. Author badges in the pull request description show the author's relationship to the repository, such as Member, Contributor, or First-time contributor. The Assignees picker suggests people to assign to the pull request. Maintainers can block or unblock the pull request author from the sidebar. \u2728 Try the new Overview page and give feedback The Overview page is available in public preview. To join, select the \u2728 Try the Overview page button in the header. You can use the same menu to return to the classic Overview page during the preview. Share feedback and report issues in the Overview preview feedback discussion . The post Pull request Overview updates for comments and reviews appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Copilot code review: Dependency vulnerability and license compliance scans",
+      "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+      "published": "2026-12-03T23:47:58+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Copilot code review can now flag a risky dependency in the pull request that adds it, so you can fix it before you merge. Both scans are in public preview and subject to change. They're available to Copilot Pro, Pro+, Max, Business, and Enterprise plans, and add to the AI credits a review uses. \ud83d\udee1\ufe0f Dependency vulnerabilities When a pull request adds or updates a package, Copilot checks it against advisories GitHub has reviewed in the GitHub Advisory Database. Each comment names the advisories, their severity, and the first patched version when one exists. Low-severity advisories aren't reported. \ud83d\udcdc License compliance Copilot checks the license of each added or updated package against a built-in set of commonly allowed open source licenses, and comments when a license is outside that set. Packages without license information aren't flagged. This scan doesn't use your enterprise's license policy. To enforce one, use open source license compliance . On branches where a ruleset requires its results before merging, this scan doesn't run. \u2699\ufe0f Turn on the scans Both scans are off by default. In your organization or repository Settings , click Copilot , then Code review , and turn on Dependency vulnerabilities , License compliance , or both. A repository's setting overrides its organization's default. To get started, see Configuring dependency scans . The post Copilot code review: Dependency vulnerability and license compliance scans appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Focused issue timeline in public preview",
+      "url": "https://blog.github.com/changelog/2026-12-03-focused-issue-timeline-in-public-preview/",
+      "published": "2026-12-03T20:26:56+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Catching up on an issue shouldn\u2019t mean scrolling through events or repeatedly selecting Load more to follow the conversation. We\u2019re introducing a focused issue timeline as an opt-in public preview. It shows more comments and key updates up front, makes mentions from other issues and pull requests easier to find, and keeps the full issue history available in the Activity panel. Focus on what matters The new timeline lets you focus on the conversation and the updates that show how an issue evolves. Follow the conversation and key updates: See comments alongside key events, such as when an issue is closed or reopened, or when assignees, labels, or milestones change. The timeline also shows new mentions, dependencies, duplicates, and related issues. See more comments with less loading: The timeline loads more comments by default and starts with the most recent activity. It also groups related events, such as a batch of label changes or mentions. Scan long comments and code blocks: Especially long comments and code blocks show a preview by default, with the option to expand to see the full content. Choose your reading order: Sort the conversation from oldest to newest or newest to oldest. Find related work in one place The Mentioned in section below the issue body and sub-issues brings together issues and pull requests that reference the issue, so they are all available in a single list. Dig deeper with Activity Open the Activity panel to view, filter, and sort the full issue history when you need it, including events that don\u2019t appear in the timeline, such as changes to a parent issue or when an issue was added to a project. Try the new issue timeline Select \u2728 Try the new timeline at the top of an issue\u2019s conversation, or enable New issue timeline in Feature preview . You can switch back during the preview from the same menu under Turn off Issue timeline preview or by turning it off in Feature preview . This preview is available on GitHub.com across all plans, but is not available on GitHub Enterprise Server. Let us know what you think We want to hear from you on what is working well and where we can improve. Share your feedback in our the issue timeline community discussion . The post Focused issue timeline in public preview appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+      "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+      "published": "2026-12-03T20:05:47+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now connect 17 more services to GitHub Copilot using connectors, which are GitHub-verified MCP servers. The new connectors are available in public preview and join more than 30 services you can already connect, like Slack, Figma, and Sentry. To see the full list, open Customize in the Copilot app or browse the Copilot customization page . New services you can connect Algolia : Search and analyze your indices. Attio : Work with CRM records, tasks, and notes. Azure DevOps : Access work items, boards, repositories, and pipelines. BrowserStack : Access your test information. ClickHouse : Explore schemas and query your ClickHouse Cloud services. Cypress : Inspect Cypress Cloud test results and failures. Evernote : Read and search your notes. Fathom : Access your meeting data. Fireflies : Access your meeting transcripts and insights. Granola : Search and explore your meeting notes. Klaviyo : Work with your campaigns and customer segments. Plaid : Explore Plaid Dashboard diagnostics and analytics. PlanetScale : Work with your databases and Insights. Sanity : Query and manage content in your projects. Semgrep : Scan your code for security issues. Todoist : Read and manage tasks and projects. Trello : Read and manage boards and cards. For example, you can ask Copilot to implement an Azure DevOps work item, or have it find out why a test failed in Cypress Cloud and fix the code in the same session. Connect these services once, and you can use them across Copilot. Connect a service You connect these services the same way as any other connector: Copilot app : Open Customize and select Connect on the service you want. Copilot CLI : Run /mcp , switch to the Connectors tab, and select Connect on the service you want. VS Code : Open the Agents window, go to Customizations , and connect the service you want. github.com : Browse services on the Copilot customization page and select the service you want. For setup details, see Copilot connectors . Availability Connectors are in public preview for all Copilot plans. With Copilot Business or Copilot Enterprise, an admin needs to enable the Editor preview features policy. If your enterprise's MCP allowlist lists connectors individually rather than with a wildcard, an admin also needs to add the new connectors to it. Some services have their own requirements. For example, Azure DevOps needs a Microsoft Entra ID account, and a Cypress Cloud admin needs to turn on the Cloud MCP integration. See all services in Supported Copilot connectors , and share feedback in our Community discussion . Happy coding! \ud83d\udc99 The post Connect Azure DevOps, Trello, Cypress, and more to Copilot appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "SHA-256 Git repositories are now in public preview",
+      "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/",
+      "published": "2026-12-03T17:11:20+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Support for Git repositories that use SHA-256 is now available in public preview on github.com and GitHub Enterprise Cloud with data residency, giving you a more secure alternative to SHA-1 for new repositories. Git has traditionally used the SHA-1 hash algorithm to identify objects. Cryptographic advances and attacks, including the SHAttered attack , have exposed weaknesses in SHA-1, so Git introduced SHA-256 repositories to improve security. They've been available since Git 2.30, which shipped in December 2020, and they'll become the default for new repositories in Git 3.0. Choose a hash algorithm for new repositories When you create a repository, you can now choose either SHA-1 or SHA-256 as its hash algorithm in the web interface or with the GitHub API. When you clone a repository, Git automatically uses the same hash algorithm as the repository on GitHub, so you don't need to check it beforehand. Note: You can't change a repository's hash algorithm after you create it. Existing repositories on GitHub continue to use SHA-1. Compatibility considerations Object IDs in SHA-256 repositories are 64 hexadecimal characters long, compared with 40 in SHA-1 repositories. Before you create a SHA-256 repository, make sure your environment is ready: Use Git 2.30 or later, and confirm that any other Git implementations you use, such as libgit2, support SHA-256 repositories. Update any tooling that reads object IDs from API responses, webhooks, or other sources so it handles both 40- and 64-character IDs. Check which hash algorithm a repository uses by calling the REST API endpoint to get the hash algorithm for a repository . If your environment isn't ready for SHA-256, you can keep creating SHA-1 repositories. Try creating a SHA-256 repository, then share your feedback or report issues in the SHA-256 repositories community discussion . The post SHA-256 Git repositories are now in public preview appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "d4d24f7c661e0f85082652297514257eadc2ec8a",
+      "title": "Fix broken links and typos across 10 files (#47143)",
+      "url": "https://github.com/github/docs/commit/d4d24f7c661e0f85082652297514257eadc2ec8a",
+      "date": "2026-12-03T17:06:35Z",
+      "files": [
+        {
+          "path": "content/code-security/reference/code-scanning/codeql/codeql-cli/codeql-query-packs.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli/codeql-query-packs",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -16,7 +16,7 @@ category:\n \n When a query pack is published, it includes pre-compiled representations of all the queries in it to increase analysis speed. However, if the version of {% data variables.product.prodname_codeql %} that performs the analysis is over 6 months newer than the version that ran `codeql pack publish`, it may be necessary to compile the queries from source during analysis, slowing the process significantly.\n \n-A pack published by the _latest_ public release of {% data variables.product.prodname_codeql %} will be useable by the version of {% data variables.product.prodname_codeql %} that is used by {% data variables.product.prodname_code_scanning %} and {% data variables.product.prodname_actions %}, even though that is often a slightly older release.\n+A pack published by the _latest_ public release of {% data variables.product.prodname_codeql %} will be usable by the version of {% data variables.product.prodname_codeql %} that is used by {% data variables.product.prodname_code_scanning %} and {% data variables.product.prodname_actions %}, even though that is often a slightly older release.\n \n If your analysis contains lines like the following, then {% data variables.product.prodname_codeql %} is successfully using precompiled queries:\n "
+        },
+        {
+          "path": "content/code-security/tutorials/secure-your-organization/prioritize-alerts-in-production-code.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/tutorials/secure-your-organization/prioritize-alerts-in-production-code",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -51,7 +51,7 @@ Once the alert list is displayed, use the `artifact-registry-url` or `artifact-r\n     artifact-registry:jfrog-artifactory\n     ```\n \n-You can also use the `has:deployment` and `runtime-risk` filters to focus on vulnerabilites that deployment metadata shows as in deployment or at risk of runtime vulnerabilities. This data is populated automatically if you have connected {% data variables.product.prodname_mdc %}. For example:\n+You can also use the `has:deployment` and `runtime-risk` filters to focus on vulnerabilities that deployment metadata shows as in deployment or at risk of runtime vulnerabilities. This data is populated automatically if you have connected {% data variables.product.prodname_mdc %}. For example:\n \n * To focus on alerts in deployed code that is exposed to the internet, you would use:\n "
+        }
+      ]
+    },
+    {
+      "sha": "0c4b12e4bc845b840163658e115b23cb041a6b1d",
+      "title": "Merge pull request #47175 from github/repo-sync",
+      "url": "https://github.com/github/docs/commit/0c4b12e4bc845b840163658e115b23cb041a6b1d",
+      "date": "2026-12-03T14:34:31Z",
+      "files": [
+        {
+          "path": "content/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -51,10 +51,10 @@ Runner scale set names are unique within the runner group they belong to. To dep\n \n ## Using labels to target runner scale sets\n \n-You can also assign multiple labels to a runner scale set and use them to target runners in your workflow. To configure labels for a runner scale set, set the `runnerScaleSetLabels` values in your `values.yaml` file.\n+You can also assign multiple labels to a runner scale set and use them to target runners in your workflow. To configure labels for a runner scale set, set the `scaleSetLabels` values in your `values.yaml` file.\n \n ```yaml\n-runnerScaleSetLabels:\n+scaleSetLabels:\n   - linux\n   - gpu\n   - private-network"
+        }
+      ]
+    },
+    {
+      "sha": "62dbf412a8af0d6a805bf0ed8dd5c0abcda43efc",
+      "title": "Fix a/an article usage and TypeScript capitalization across 10 files (#47144)",
+      "url": "https://github.com/github/docs/commit/62dbf412a8af0d6a805bf0ed8dd5c0abcda43efc",
+      "date": "2026-12-03T13:26:14Z",
+      "files": [
+        {
+          "path": "content/actions/reference/workflows-and-actions/dependency-caching.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -253,7 +253,7 @@ Multiple workflow runs in a repository can share caches. A cache created for a b\n > [!NOTE]\n > As objects are retrieved from or put into the cache directly from runners, Actions runners must have direct connectivity to the Actions object storage configured in {% data variables.product.prodname_ghe_server %}, such as AWS S3 or Azure Blob Storage. Self-hosted runners authenticate with the blob storage provider using an access URL provided by the {% data variables.product.prodname_ghe_server %} instance. This URL supplies the blob storage provider with valid temporary authentication credentials. This process is initiated by the instance itself, which mediates all requests to the object storage.\n >\n-> This means that `actions/cache` requires a HTTPS connection to the blob storage in order to work correctly.\n+> This means that `actions/cache` requires an HTTPS connection to the blob storage in order to work correctly.\n >\n > All the metadata are managed by the artifact cache service, which is a microservice within {% data variables.product.prodname_actions %}.\n >"
+        },
+        {
+          "path": "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/use-dependency-submission-api.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/use-dependency-submission-api",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -42,7 +42,7 @@ Alternatively, you can write your own action to submit dependencies for your pro\n \n If you have external tools which create or manage Software Bills of Materials (SBOMs), you can also submit those SBOMs to the {% data variables.dependency-submission-api.name %}. The snapshot data format is very similar to the standard SPDX and CycloneDX SBOM formats, and there are several tools which can generate or translate formats for use as snapshots.\n \n->[!TIP] The [SPDX Dependency Submission Action](https://github.com/marketplace/actions/spdx-dependency-submission-action) and the [Anchore SBOM Action](https://github.com/marketplace/actions/anchore-sbom-action) can be used to both generate a SBOM and submit it to the {% data variables.dependency-submission-api.name %}.\n+>[!TIP] The [SPDX Dependency Submission Action](https://github.com/marketplace/actions/spdx-dependency-submission-action) and the [Anchore SBOM Action](https://github.com/marketplace/actions/anchore-sbom-action) can be used to both generate an SBOM and submit it to the {% data variables.dependency-submission-api.name %}.\n \n For example, the following [SPDX Dependency Submission Action](https://github.com/marketplace/actions/spdx-dependency-submission-action) workflow calculates the dependencies for a repository, generates an exportable SBOM in SPDX 2.2 format, and submits it to the {% data variables.dependency-submission-api.name %}.\n "
+        }
+      ]
+    },
+    {
+      "sha": "6df4d01f8e8fb1fb0512441818e1f1b54c3edf12",
+      "title": "Update EOL Node.js 14 and Python 3.7 versions in Actions runner examples (#47173)",
+      "url": "https://github.com/github/docs/commit/6df4d01f8e8fb1fb0512441818e1f1b54c3edf12",
+      "date": "2026-12-03T08:41:20Z",
+      "files": [
+        {
+          "path": "content/actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -51,7 +51,7 @@ jobs:\n       - uses: {% data reusables.actions.action-checkout %}\n       - uses: {% data reusables.actions.action-setup-node %}\n         with:\n-          node-version: '14'\n+          node-version: '24'\n       - run: npm help\n \n   Run-PSScriptAnalyzer-on-Windows:"
+        },
+        {
+          "path": "content/actions/how-tos/manage-runners/larger-runners/use-larger-runners.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-larger-runners",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -98,7 +98,7 @@ jobs:\n       - uses: {% data reusables.actions.action-checkout %}\n       - uses: {% data reusables.actions.action-setup-node %}\n         with:\n-          node-version: '14'\n+          node-version: '24'\n       - run: npm install -g bats\n       - run: bats -v\n ```\n@@ -120,7 +120,7 @@ jobs:\n       - uses: {% data reusables.actions.action-checkout %}\n       - uses: {% data reusables.actions.action-setup-node %}\n         with:\n-          node-version: '14'\n+          node-version: '24'\n       - run: npm install -g bats\n       - run: bats -v\n ```"
+        },
+        {
+          "path": "content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-azure-pipelines.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-azure-pipelines",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -288,7 +288,7 @@ jobs:\n     steps:\n       - uses: {% data reusables.actions.action-setup-python %}\n         with:\n-          python-version: '3.7'\n+          python-version: '3.12'\n           architecture: 'x64'\n       - run: python script.py\n ```"
+        },
+        {
+          "path": "content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-travis-ci.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-travis-ci",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -255,7 +255,7 @@ jobs:\n     steps:\n       - uses: {% data reusables.actions.action-setup-python %}\n         with:\n-          python-version: '3.7'\n+          python-version: '3.12'\n           architecture: 'x64'\n       - run: python script.py\n ```"
+        }
+      ]
+    },
+    {
+      "sha": "28c4c8872bf77e11d2a9e33a6c0c52718c7930ad",
+      "title": "Update ARC scale set label setting (#64497)",
+      "url": "https://github.com/github/docs/commit/28c4c8872bf77e11d2a9e33a6c0c52718c7930ad",
+      "date": "2026-12-03T07:21:16Z",
+      "files": [
+        {
+          "path": "content/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -51,10 +51,10 @@ Runner scale set names are unique within the runner group they belong to. To dep\n \n ## Using labels to target runner scale sets\n \n-You can also assign multiple labels to a runner scale set and use them to target runners in your workflow. To configure labels for a runner scale set, set the `runnerScaleSetLabels` values in your `values.yaml` file.\n+You can also assign multiple labels to a runner scale set and use them to target runners in your workflow. To configure labels for a runner scale set, set the `scaleSetLabels` values in your `values.yaml` file.\n \n ```yaml\n-runnerScaleSetLabels:\n+scaleSetLabels:\n   - linux\n   - gpu\n   - private-network"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-04T02:48:10.282687+00:00"
+}
