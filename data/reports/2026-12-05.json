@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-05",
+  "since": "2026-12-04T02:48:10.282687+00:00",
+  "summary": "### TL;DR\n- **Starting January 5, 2027, newly registered GitHub Apps and OAuth apps can only issue expiring user tokens.** These tokens expire after 8 hours, so new apps must support the refresh token flow. Tokens issued before that date are not affected. ([source](https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/))\n- **CodeQL 2.27.6 updates its bundled JDK to fix Java4Shell (CVE-2026-114938).** CodeQL 2.27.5 adds Rust unsafe-deserialization detection and tracks input to MCP servers. ([source](https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/))\n- **Billing contact emails can now be verified.** This addresses a brand-impersonation risk, because anyone could previously list another company's address as a billing contact. ([source](https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/))\n- **A repository Code coverage view for Code Quality is in public preview,** with matching docs updates. ([source](https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/))\n\n### Action required\n- **Expiring user tokens for new apps (deadline: January 5, 2027).** After this date, the option to opt out of token expiration is removed when registering a new GitHub App or OAuth app on GitHub.com and GHE.com.\n  - User access tokens for these apps expire after 8 hours.\n  - Before registering a new app, confirm that your app or authentication SDK uses the refresh token flow.\n  - Existing apps and tokens already issued are not affected.\n  - ([source](https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/))\n- **GHES users: upgrade CodeQL manually.** The Java4Shell JDK fix ships automatically on github.com. On GHES, it will arrive in a future 3.24 release. On older GHES versions, you need to upgrade CodeQL manually to get it. ([source](https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/))\n- **Recommended: verify existing billing contacts.** Contacts added before this release need **Resend verification**. Unverified contacts still receive billing emails, so there is no hard deadline. ([source](https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/))\n\n### Security improvements\n- **CodeQL 2.27.5 / 2.27.6** ([source](https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/))\n  - **Java4Shell mitigation:** the bundled JDK is now Temurin jdk-25.0.5.1+2. The Java extractor also disables HotSpot Base64 intrinsics when it uses the bundled JDK.\n  - **Rust:** a new `rust/unsafe-deserialization` query. `rust/access-after-lifetime-ended` now catches more invalid accesses through pointers to struct fields.\n  - **MCP servers (JS/TS and Python):** with the `ai` threat model enabled, CodeQL tracks model-generated arguments to MCP SDK and `fastmcp` handlers. The `remote` threat model now tracks request headers and bearer tokens separately.\n  - **Command injection (JS/TS):** `spawn` and `execFile` are now flagged when the call enables a shell.\n  - **Other improvements:**\n    - Java/Kotlin: weak-crypto queries ignore capitalization. SSRF and URL-redirect queries recognize allowlist checks even when the hostname is converted to upper or lower case.\n    - Python: improved `py/tarslip`.\n    - C/C++: cleartext transmission and storage queries track more cases.\n    - Better data-flow tracking for Zod, Reactor `Mono<T>`, C# property patterns, and Go `maps`.\n- **Expiring user tokens by default:** this limits how long a leaked token can be used for all new apps. ([source](https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/))\n- **Billing contact verification** ([source](https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/))\n  - Unverified contacts show an \"Unverified\" badge, and admins see a banner on the billing contacts page.\n  - An address that matches a verified email on an owner's account is verified immediately.\n  - Available on GitHub.com and GHEC.\n- **VS Code Copilot (November releases): agent access worth reviewing.** ([source](https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/))\n  - \"Browser Use\" (preview) lets agents control your default Chrome or Edge browser, including existing signed-in sessions.\n  - Users must approve site access and are told to complete sign-in and sensitive steps manually.\n  - The release also mentions improvements to sandbox permissions and shell authentication.\n  - Consider whether this fits your organization's policies before enabling `chat.agentHost.browserUse.enabled`.\n\n### Docs changes worth reading\n- **Code Quality coverage docs** ([commit](https://github.com/github/docs/commit/76196e06d0c09b7248a70600c56b7c4910c5bd3c))\n  - **New page:** [Viewing code coverage for your repository](https://docs.github.com/en/code-security/how-tos/maintain-quality-code/view-repository-coverage) covers prerequisites (Code Quality enabled, coverage configured) and how to reach the overview via **View insights**.\n  - **[Code coverage reference](https://docs.github.com/en/code-security/reference/code-quality/code-coverage):** now describes the default-branch coverage overview and trends alongside PR coverage. It still states that only line coverage is used, not branch, function, or statement coverage.\n  - **[Code Quality concepts](https://docs.github.com/en/code-security/concepts/code-quality/code-quality):** the overview has been restructured.\n- **[Self-hosted runners concept](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners):** the definition now says self-hosted runners execute jobs \"on your own infrastructure\" instead of \"on GitHub.\" ([commit](https://github.com/github/docs/commit/721ef83716ebe1f9e664121dd95934a3f38048ea))\n- **[Delete a workflow run](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/delete-a-workflow-run):** the confirmation button text is updated to **Yes, delete this workflow run** to match the current UI. ([commit](https://github.com/github/docs/commit/420fac5b0d2c5d82fe5748661a23c83ed4c76af5))",
+  "note": null,
+  "changelog": [
+    {
+      "title": "Billing contact email verification is now available",
+      "url": "https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/",
+      "published": "2026-12-04T23:13:59+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Billing email verification is now available as an additional guardrail for organizations and enterprise accounts. It helps confirm access to billing contact email addresses and gives admins visibility into each contact's verification status. Billing emails continue to be delivered regardless of verification status. Previously, GitHub didn't allow verification for billing contact emails, so anyone could list another company's address as a billing contact, creating a potential brand-impersonation risk. With this release: If you add your personal email on GitHub.com or an EMU admin email that matches a verified email on an owner's account for that organization or enterprise, it's verified immediately with no extra steps. Billing contacts that haven't been verified, including shared aliases like ap@company.com , show an Unverified badge and continue receiving billing emails. The billing contacts page shows a banner when any contact is unverified, and admins can resend the verification email from there. For billing contacts you added before this release, select Resend verification . If the address matches a verified email on an owner's account for that organization or enterprise, it's verified right away without sending an email. Otherwise, the contact needs to verify through the email link. This new verification experience applies to enterprise accounts at {enterprise}/billing/contacts and organizations at settings/billing/subscriptions . If your billing contact is unverified, check the billing contacts page for the verification banner and resend the verification email from there. This is available now on GitHub.com and GitHub Enterprise Cloud. To learn more, see Managing your payment and billing information . The post Billing contact email verification is now available appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "New GitHub Apps and OAuth apps require expiring user tokens",
+      "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+      "published": "2026-12-04T22:59:55+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps support only expiring user access tokens. Tokens issued before then aren't affected. Expiring user tokens were already turned on by default for new apps, but you could opt out during registration and issue user tokens that never expired. A non-expiring token stays valid until it's revoked, so a leaked token can be used indefinitely. Requiring expiration limits that exposure for every new app. When you register a new GitHub App or OAuth app starting January 5, 2027, the setting to opt out of user token expiration will no longer be available. User access tokens for new apps expire after eight hours. Your app uses the refresh token it receives to get a new access token without asking the user to sign in again. Tokens that were already issued aren't affected by this change. If you're building a new app, make sure your app or authentication SDK supports the refresh token flow before you register it. This change applies to GitHub.com and GHE.com starting January 5, 2027. For implementation details, see Refreshing user access tokens and the \"Expiring access tokens\" section of Authorizing OAuth apps . The post New GitHub Apps and OAuth apps require expiring user tokens appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Copilot usage metrics API adds user pull request activity",
+      "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+      "published": "2026-12-04T22:38:42+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "The user-level 1-day and 28-day reports in the Copilot usage metrics API now include pull request activity for enterprises and organizations. Each user row includes a pull_requests object showing how many pull requests that user created, reviewed, and merged, and how much of that work involved Copilot cloud agent and Copilot code review. What's new total_created : Pull requests the user created on the day. Pull requests created by Copilot cloud agent count for the user who started the agent. total_created_by_copilot : The subset of total_created that Copilot cloud agent created for the user. total_reviewed : Pull requests the user reviewed on the day, not counting their own. total_reviewed_by_copilot : The user's pull requests that were reviewed by Copilot code review on the day. total_merged : The user's pull requests merged on the day. total_merged_created_by_copilot : The subset of total_merged that Copilot cloud agent created. total_merged_reviewed_by_copilot : The subset of total_merged that was reviewed by Copilot code review. Why this matters Pull request metrics were only available in aggregate enterprise, organization, and repository reports. Per-user counts let you compare pull request throughput and Copilot-assisted work across users and teams without combining data from separate API calls. Important notes Scope: User-level 1-day and 28-day reports for enterprises and organizations. Field names match the existing pull_requests section in the aggregate reports. Access: Available to enterprise owners and billing managers, organization owners, and anyone with a custom role that grants the \"View Organization Copilot Metrics\" or \"View Enterprise Copilot Metrics\" permission. The Copilot usage metrics policy must be enabled. Copilot-active users only: Users appear in these reports only on days they used Copilot. Pull requests from bot accounts other than Copilot cloud agent aren't attributed to a user, while Copilot cloud agent pull requests are attributed to the user who started the agent. User totals can be lower than the enterprise or organization totals. Reviews: A pull request with two reviewers counts once for each, so the sum of total_reviewed across users can exceed the aggregate. No activity: Users with no pull request activity on a given day show zeros. Not included: Median time to merge is available only in enterprise, organization, and repository reports. To get started, see REST API endpoints for Copilot usage metrics . The post Copilot usage metrics API adds user pull request activity appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "GitHub Copilot in VS Code, November 2026 releases",
+      "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+      "published": "2026-12-04T20:53:47+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "This changelog highlights key updates from VS Code v1.145 , v1.146 , v1.147 , and v1.148 , shipped throughout November 2026. These releases expand how agents work with browsers and remote environments, while Inbox mode and chat windows make it easier to manage parallel tasks. Improvements to sandbox permissions and shell authentication help keep agent work moving while maintaining control over access and execution. Let agents use your browser and preview remote HTML The integrated browser in VS Code makes it possible to preview and test applications without leaving the development environment. It now supports HTML files from remote workspaces, while Browser Use lets agents interact with external browsers. Browser Use, now in preview, lets Copilot interact directly with the default Chrome or Edge browser, including existing signed-in sessions. For example, ask an agent to check an application's navigation or capture a screenshot. To get started, install the GitHub Copilot browser extension , make sure Node.js 22 or later is on PATH , enable chat.agentHost.browserUse.enabled , and restart VS Code. In a local Copilot harness session, enter /plugin enable browser-use . Approve site access when prompted and complete sign-in and sensitive steps manually. For remote development, the integrated browser can now preview applications running on remote agent hosts and open HTML files from remote workspaces, including SSH, WSL, and Dev Containers, without copying files locally. To try these preview capabilities, enable workbench.browser.enableRemoteProxy . Right-click a remote HTML file in the Explorer and select Open in Integrated Browser . The page and its resources load directly from trusted remote folders. Prioritize agent sessions with Inbox mode The Agents window brings agent sessions across projects and environments into a single workspace. When multiple tasks run in parallel, keeping track of which sessions need input, are still running, or are ready to wrap up becomes increasingly important. Inbox mode organizes agent sessions much like an email inbox, bringing those that need attention to the top. Workspace and environment filters make it easier to focus on specific projects. Use Acknowledge to set aside sessions that no longer need attention, or Put on Hold and Snooze to follow up later. New activity or a new notification clears the acknowledgement. Acknowledging a session doesn't stop its agent or archive it. To try this experimental experience, enable sessions.list.inboxEnabled in Settings to expose the Inbox toggle, then turn it on in the sessions list. Give chats their own windows Running multiple agent sessions in the Agents window makes it possible to work on several tasks in parallel. With chat windows, now in preview, chats can open in separate windows, making it easier to follow their progress and review changes alongside the relevant editors and terminals. Each window can contain multiple chats from one or more sessions, with a customizable layout that fits the task. Windows restore with their chats and editors after restarting VS Code. To get started in Stable, enable sessions.chatWindows.enabled , then right-click a chat or session and select Open in > New Window . Drag chats, editors, and terminals to rearrange the layout, or use Move to Main Window to bring a chat back to the Agents window. Manage remote environments and create Dev Containers Agent sessions in VS Code can run locally or in connected environments, such as SSH hosts, WSL distributions, and Dev Containers. The redesigned Remote Environments editor in the Agents window makes it easier to manage these environments, with connection status, last activity, and operating system visible at a glance. Open Manage Remote Environments from the Environment picker in chat. If a connection fails, select Troubleshoot to identify the issue, retry the connection, or collect a diagnostic report. To continue agent work across devices, select Share as GitHub Environment "
+    },
+    {
+      "title": "Repository code coverage view is now in public preview",
+      "url": "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/",
+      "published": "2026-12-04T18:06:45+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "GitHub Code Quality now has a Code coverage view for each repository, in public preview. Code coverage measures the percentage of reported source-code lines that your tests execute. In your repository's Code Quality area, go to Code coverage to see your current coverage, how it's changed over time, and how it compares with a coverage target. What's in the view Current coverage: The line coverage percentage for your default branch, based on your latest coverage reports. If you upload more than one report, for example one per language or test suite, we combine them and count lines covered by more than one report once. Coverage history: A line chart of default-branch line coverage for the last 30 days, with 14-day and 90-day options. History updates once a day. Coverage target: Repository admins and maintainers can set a target for overall default-branch line coverage, and anyone who can see Code Quality results can view it. The target is for display only and doesn't block merges. Get started To use the view, enable GitHub Code Quality for your repository and upload Cobertura XML coverage reports from your default branch. Learn more about viewing code coverage for your repository . The code coverage view is available in public preview on GitHub Enterprise Cloud and GitHub Team, including GitHub Enterprise Cloud with data residency. It isn't available on GitHub Enterprise Server. The post Repository code coverage view is now in public preview appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "CodeQL 2.27.5/6 improves precision and updates bundled JDK",
+      "url": "https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/",
+      "published": "2026-12-04T09:57:29+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "CodeQL is the static analysis engine behind GitHub code scanning , which finds and remediates security issues in your code. We've recently released CodeQL 2.27.5 and 2.27.6. CodeQL 2.27.5 brings detection for unsafe deserialization in Rust and tracks input to Model Context Protocol (MCP) servers in JavaScript, TypeScript, and Python. CodeQL 2.27.6 updates the bundled JDK to Temurin jdk-25.0.5.1+2 to mitigate Java4Shell ( CVE-2026-114938 ). The Java extractor also disables HotSpot Base64 intrinsics when it uses the bundled JDK. Language and framework support JavaScript/TypeScript and Python: If you enable the ai threat model, CodeQL now tracks model-generated arguments to tool, resource, and prompt handlers in the official MCP SDKs and fastmcp . The remote threat model tracks request headers and bearer tokens separately. JavaScript/TypeScript: CodeQL now follows data from the input of Zod's parse , safeParse , and their asynchronous variants to the parsed result. Java/Kotlin: CodeQL now tracks untrusted data through Reactor's Mono<T> . C#: CodeQL now follows data through property patterns in is expressions and switch cases. Go: CodeQL now tracks values through maps functions that don't use iter . Query changes Rust: The new rust/unsafe-deserialization query detects code that deserializes user-controlled data. The rust/access-after-lifetime-ended query also detects more invalid accesses through pointers to struct fields. JavaScript/TypeScript: Command injection queries now flag untrusted arguments passed to spawn or execFile when the call enables a shell. Java/Kotlin: Weak cryptography queries now recognize algorithm names and modes regardless of capitalization. The server-side request forgery and URL redirection queries also recognize checks against a fixed collection of allowed hosts, even when code converts the hostname to upper or lower case. Python: py/tarslip now flags untrusted archive members passed by keyword to TarFile.extract . It no longer flags TarFile.extractall(path, members) when the caller has sanitized members . C/C++: cpp/cleartext-transmission and cpp/cleartext-storage-file now track sensitive data through character types, so they can detect more cases of cleartext transmission and storage. For full details, see the CodeQL 2.27.5 changelog and the CodeQL 2.27.6 changelog . GitHub automatically deploys every new CodeQL version to users of GitHub code scanning on github.com. A future GitHub Enterprise Server (GHES) 3.24 release will also include this functionality. If you use an older version of GHES, you can manually upgrade your CodeQL version . The post CodeQL 2.27.5/6 improves precision and updates bundled JDK appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "76196e06d0c09b7248a70600c56b7c4910c5bd3c",
+      "title": "Code Quality: current and historical coverage overview (#64875)",
+      "url": "https://github.com/github/docs/commit/76196e06d0c09b7248a70600c56b7c4910c5bd3c",
+      "date": "2026-12-04T17:52:09Z",
+      "files": [
+        {
+          "path": "content/code-security/concepts/code-quality/code-quality.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/concepts/code-quality/code-quality",
+          "additions": 51,
+          "deletions": 17,
+          "patch": "@@ -20,32 +20,58 @@ category:\n   - Improve code quality\n ---\n \n-{% data variables.product.prodname_code_quality %} analyzes your code for quality and coverage issues and delivers {% data variables.product.prodname_copilot_short %}-powered fixes you can apply in one click. It runs in two places:\n+{% data variables.product.prodname_code_quality %} helps you keep your codebase healthy in two ways:\n \n-* **On pull requests**, {% data variables.product.prodname_code_quality_short %} uses deterministic {% data variables.product.prodname_codeql %} rules to detect known anti-patterns and posts findings as inline comments before code is merged. If you upload a Cobertura XML coverage report, line coverage metrics show whether a change maintains or reduces coverage. You can enforce quality and coverage thresholds with rulesets to block pull requests that don't meet your criteria, so new quality debt doesn't accumulate.\n-* **On the default branch**, rules-based scans identify existing quality debt across your codebase, with autofixes you can apply directly or assign to {% data variables.copilot.copilot_cloud_agent %} to resolve on your behalf. AI-powered analysis also runs on recently changed files, flagging issues that fall outside existing rule sets, including languages not yet covered by {% data variables.product.prodname_codeql %} queries.\n+* **{% data variables.product.prodname_code_quality_short %} findings** identify reliability and maintainability issues in your code, with {% data"
+        },
+        {
+          "path": "content/code-security/how-tos/maintain-quality-code/index.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/maintain-quality-code",
+          "additions": 1,
+          "deletions": 0,
+          "patch": "@@ -16,6 +16,7 @@ children:\n   - /fix-findings-on-a-pr\n   - /unblock-your-pr\n   - /view-coverage-on-prs\n+  - /view-repository-coverage\n   - /fix-backlog-findings\n   - /fix-findings-in-recent-merges\n   - /interpret-results"
+        },
+        {
+          "path": "content/code-security/how-tos/maintain-quality-code/set-up-code-coverage.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/maintain-quality-code/set-up-code-coverage",
+          "additions": 7,
+          "deletions": 2,
+          "patch": "@@ -14,7 +14,7 @@ category:\n   - Improve code quality\n ---\n \n-You can set up code coverage for your repository in two ways: \n+You can set up code coverage for your repository in two ways:\n \n * **Automatic setup:** Use the AI-powered agent to generate a workflow automatically. Choose this option if:\n   * You want to get started quickly without writing YAML configuration.\n@@ -47,7 +47,7 @@ You can use the automatic setup option to generate a working code coverage workf\n 1. In the sidebar, under \"Security\", click **{% data variables.code-quality.code_quality_ui_settings %}** to display the \"{% data variables.code-quality.code_quality_ui %}\" page.\n 1. In the \"Code coverage analysis\" section, click the **Setup** dropdown box.\n 1. In the list, select **Generate workflow with AI**. Wait for the agent to analyze your repository. The agent opens a draft pull request and posts a checklist of the steps it is working through.\n-1. To review the pull request, click **Review pull request**. \n+1. To review the pull request, click **Review pull request**.\n    Review the pull request once the agent completes its work. The pull request description summarizes the changes, including any project configuration updates, workflow file changes, and coverage output settings.\n 1. If the workflow runs successfully in CI and coverage uploads correctly, merge the pull request.\n \n@@ -169,3 +169,8 @@ jobs:\n 1. After the workflow completes, look for a comment from `{% data variables.code-quality.pr_commenter "
+        },
+        {
+          "path": "content/code-security/how-tos/maintain-quality-code/view-repository-coverage.md",
+          "status": "added",
+          "url": "https://docs.github.com/en/code-security/how-tos/maintain-quality-code/view-repository-coverage",
+          "additions": 39,
+          "deletions": 0,
+          "patch": "@@ -0,0 +1,39 @@\n+---\n+title: Viewing code coverage for your repository\n+shortTitle: View repository coverage\n+allowTitleToDifferFromFilename: true\n+intro: 'Track whether code coverage on your default branch is improving or regressing over time.'\n+versions:\n+  feature: code-quality\n+product: '{% data reusables.gated-features.code-quality-availability %}'\n+permissions: '{% data reusables.permissions.code-quality-see-repo-findings %}'\n+contentType: how-tos\n+category:\n+  - Improve code quality\n+---\n+\n+> [!NOTE]\n+> {% data reusables.code-quality.coverage-overview-preview-note %}\n+\n+## Prerequisites\n+\n+* {% data variables.product.prodname_code_quality_short %} is enabled for your repository.\n+* Code coverage is configured for your repository. See [AUTOTITLE](/code-security/how-tos/maintain-quality-code/set-up-code-coverage).\n+\n+## Viewing code coverage\n+\n+The **Code coverage** overview shows a snapshot of your repository's coverage at a glance, highlighting the current line coverage and trends over time.\n+\n+{% data reusables.code-quality.dashboard-navigation-repo %}\n+{% data reusables.code-quality.dashboard-all-findings %}\n+1. In the top right corner of the \"Code coverage\" score card, click **View insights**.\n+1. To understand current coverage on your default branch, review the \"Total line coverage\" percentage:\n+   * The line coverage percentage represents the number of lines covered by tests divided by the total number of executable lines, expressed as a percentage. If you upload"
+        },
+        {
+          "path": "content/code-security/reference/code-quality/code-coverage.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/reference/code-quality/code-coverage",
+          "additions": 46,
+          "deletions": 5,
+          "patch": "@@ -9,23 +9,64 @@ category:\n   - Improve code quality\n ---\n \n-Code coverage measures what percentage of the lines in your source code are executed when your test suite runs. {% data variables.product.prodname_code_quality_short %} displays a line coverage percentage on pull requests after you upload a Cobertura XML coverage report.\n+Code coverage measures what percentage of the lines in your source code are executed when your test suite runs. {% data variables.product.prodname_code_quality_short %} displays line coverage on pull requests after you set up code coverage. The repository coverage overview also shows current line coverage for the default branch and how it changes over time.\n \n > [!NOTE]\n > {% data variables.product.prodname_code_quality_short %} reports **line coverage** only. Coverage tools often also report function, branch, or statement coverage. {% data variables.product.prodname_code_quality_short %} does not currently use these metrics, even if your Cobertura XML report includes them, and they are not shown on pull requests or evaluated by coverage threshold rules.\n \n ## How line coverage is calculated\n \n-The line coverage percentage represents the number of lines covered by tests divided by the total number of lines, expressed as a percentage. {% data variables.product.prodname_code_quality_short %} stores the latest upload for each branch (including the default branch) and compares the pull request branch line coverage to the default branch line coverage.\n"
+        }
+      ]
+    },
+    {
+      "sha": "b4767155bae38ab047e6ba17e7f11bd9c2621eb8",
+      "title": "Fix grammar in security documentation (#64999)",
+      "url": "https://github.com/github/docs/commit/b4767155bae38ab047e6ba17e7f11bd9c2621eb8",
+      "date": "2026-12-04T17:35:55Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/secure-your-secrets/customize-leak-detection/enable-metadata-checks.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-secrets/customize-leak-detection/enable-metadata-checks",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -1,7 +1,7 @@\n ---\n title: Enabling extended metadata checks for your repository\n shortTitle: Enable metadata checks\n-intro: Learn how to enable extended metadata checks for detected secrets so alerts detected by {% data variables.product.prodname_secret_scanning %} include additional information that help you assess and remediate leaks faster.\n+intro: Learn how to enable extended metadata checks for detected secrets so alerts detected by {% data variables.product.prodname_secret_scanning %} include additional information that helps you assess and remediate leaks faster.\n product: '{% data reusables.gated-features.metadata-checks-ghas %}'\n permissions: '{% data reusables.permissions.push-protection %}'\n versions:"
+        }
+      ]
+    },
+    {
+      "sha": "721ef83716ebe1f9e664121dd95934a3f38048ea",
+      "title": "Fix self-hosted runner description (#47171)",
+      "url": "https://github.com/github/docs/commit/721ef83716ebe1f9e664121dd95934a3f38048ea",
+      "date": "2026-12-04T12:26:16Z",
+      "files": [
+        {
+          "path": "content/actions/concepts/runners/self-hosted-runners.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -17,7 +17,7 @@ category:\n   - Set up runners\n ---\n \n-A self-hosted runner is a system that you deploy and manage to execute jobs from {% data variables.product.prodname_actions %} on {% data variables.product.github %}.\n+A self-hosted runner is a system that you deploy and manage to execute jobs from {% data variables.product.prodname_actions %} on your own infrastructure.\n \n Self-hosted runners:\n "
+        }
+      ]
+    },
+    {
+      "sha": "420fac5b0d2c5d82fe5748661a23c83ed4c76af5",
+      "title": "Fix outdated workflow run deletion confirmation button text (#47160)",
+      "url": "https://github.com/github/docs/commit/420fac5b0d2c5d82fe5748661a23c83ed4c76af5",
+      "date": "2026-12-04T12:12:16Z",
+      "files": [
+        {
+          "path": "content/actions/how-tos/manage-workflow-runs/delete-a-workflow-run.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/delete-a-workflow-run",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -26,4 +26,4 @@ contentType: how-tos\n \n    ![Screenshot of a list of workflow runs. To the right of a run, an icon of three horizontal dots is highlighted with an orange outline.](/assets/images/help/settings/workflow-delete-run.png)\n \n-1. Review the confirmation prompt and click **Yes, permanently delete this workflow run**.\n+1. Review the confirmation prompt and click **Yes, delete this workflow run**."
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-05T10:05:58.837815+00:00"
+}
