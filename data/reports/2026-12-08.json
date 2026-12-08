@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-08",
+  "since": "2026-12-07T10:55:25.633694+00:00",
+  "summary": "### TL;DR\n- No GitHub Changelog entries were published in this period, so there are no new announcements, deprecations, or deadlines.\n- The code scanning docs now say Copilot's agentic autofix supports **all code scanning alert types**, including **third-party tool alerts**, not only CodeQL alerts. ([source](https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts))\n- The workflow syntax docs now say that `with.entrypoint` in **JavaScript actions** is treated as an ordinary input. It does not override the action's entry point. ([source](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax))\n\n### Action required\nNothing this time.\n\n### Security improvements\n- **Agentic autofix covers third-party code scanning alerts.** You can assign a code scanning alert to Copilot. Copilot then starts an agent session that generates and validates a fix and opens a pull request.\n  - **What's new:** The docs now say this works for all types of code scanning alerts, including CodeQL and third-party tools.\n  - **What hasn't changed:** It still only works for backlog alerts on the repository's default branch.\n  - **How to read this:** The update comes from the docs, not a changelog announcement. It may document existing behavior rather than a new feature. ([docs](https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts), [commit](https://github.com/github/docs/commit/a5abcc60628c6c32bbfd88b8738131a12ec1a225))\n\n### Docs changes worth reading\n- **Workflow syntax: `jobs.<job_id>.steps[*].with.entrypoint`.**\n  - **Before:** The docs said `entrypoint` could also be used with JavaScript actions that don't define any inputs.\n  - **Now:** `entrypoint` is meant for Docker container actions. In JavaScript actions it works like any other `with` input.\n  - **What to check:** Look for workflows that pass `entrypoint` to a JavaScript action expecting it to change which script runs. Under the clarified wording, it is just passed to the action as an input. ([docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [commit](https://github.com/github/docs/commit/83f52e288f5c3708b7b7113936fee42d40519a81))\n- **Resolving code scanning alerts.** This is the same page as the agentic autofix change above. The \"Generating a suggested fix\" section was also reworded. The patch is truncated, so the full substance of that edit can't be confirmed here. ([docs](https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts))\n\n*Skipped:* Liquid `raw` tag rendering fixes in the Azure DevOps migration tutorial ([commit](https://github.com/github/docs/commit/bd2a638a3b1ca0bdb213dc6326118fbbe32844f7)), and screenshot alt-text corrections in the CodeQL for VS Code docs ([commit](https://github.com/github/docs/commit/cf92b110a14d3a678ffaad6cf270ed2f0de15952)). Both are formatting-only.",
+  "note": null,
+  "changelog": [],
+  "docs": [
+    {
+      "sha": "a5abcc60628c6c32bbfd88b8738131a12ec1a225",
+      "title": "Merge pull request #47243 from github/repo-sync",
+      "url": "https://github.com/github/docs/commit/a5abcc60628c6c32bbfd88b8738131a12ec1a225",
+      "date": "2026-12-07T14:29:49Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts",
+          "additions": 4,
+          "deletions": 2,
+          "patch": "@@ -38,7 +38,7 @@ With a {% data variables.copilot.copilot_enterprise %} license, you can ask {% d\n \n You can assign a {% data variables.product.prodname_code_scanning %} alert to {% data variables.product.prodname_copilot_short %} to have it fix the alert for you. Assigning the alert starts an agent session that explores your codebase, generates and validates a fix, and opens a pull request.\n \n-{% data variables.copilot.agentic_autofix_caps %} is only available for backlog alerts on the default branch of a repository.\n+{% data variables.copilot.agentic_autofix_caps %} supports all types of {% data variables.product.prodname_code_scanning %} alerts, including alerts from {% data variables.product.prodname_codeql %} and third-party tools. It is only available for backlog alerts on the default branch of a repository.\n \n ### Prerequisites\n \n@@ -83,7 +83,9 @@ You can also assign an alert with the REST API. Set the alert's assignee to `git\n \n ## Generating a suggested fix\n \n-{% ifversion copilot %}If {% data variables.copilot.agentic_autofix %} isn't enabled for your repository, you can still use {% data variables.copilot.copilot_autofix %} to generate a one-step suggested fix where supported.{% else %}{% data variables.copilot.copilot_autofix %} can generate fixes for alerts identified by {% data variables.product.prodname_code_scanning %} analysis. Most {% data variables.product.prodname_codeql %} alert types are supported.{% endif %}\n+{% ifversion copilot %}If {% data variables"
+        }
+      ]
+    },
+    {
+      "sha": "bd2a638a3b1ca0bdb213dc6326118fbbe32844f7",
+      "title": "Wrap unwrapped Azure Pipelines expressions in Liquid raw tags (#47205)",
+      "url": "https://github.com/github/docs/commit/bd2a638a3b1ca0bdb213dc6326118fbbe32844f7",
+      "date": "2026-12-07T14:04:29Z",
+      "files": [
+        {
+          "path": "content/actions/tutorials/migrate-to-github-actions/automated-migrations/azure-devops-migration.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/automated-migrations/azure-devops-migration",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -481,7 +481,7 @@ variables:\n - template: 'templates/vars.yml'\n \n steps:\n-- template: \"./templates/${{ variables.one }}\"\n+- template: \"./templates/{% raw %}${{ variables.one }}{% endraw %}\"\n ```\n \n ```yaml\n@@ -513,7 +513,7 @@ parameters:\n   - release_step\n steps:\n - {% raw %}${{ each step in parameters.steps }}{% endraw %}:\n-    - template: \"${{ step }}-variables.yml\"\n+    - template: \"{% raw %}${{ step }}{% endraw %}-variables.yml\"\n ```\n \n #### Template parameters"
+        }
+      ]
+    },
+    {
+      "sha": "83f52e288f5c3708b7b7113936fee42d40519a81",
+      "title": "Clarify with.entrypoint for JavaScript actions (#47152)",
+      "url": "https://github.com/github/docs/commit/83f52e288f5c3708b7b7113936fee42d40519a81",
+      "date": "2026-12-07T13:39:59Z",
+      "files": [
+        {
+          "path": "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -1050,7 +1050,7 @@ steps:\n       entrypoint: /a/different/executable\n ```\n \n-The `entrypoint` keyword is meant to be used with Docker container actions, but you can also use it with JavaScript actions that don't define any inputs.\n+The `entrypoint` keyword is meant to be used with Docker container actions. In JavaScript actions, it works like any other [`jobs.<job_id>.steps[*].with`](#jobsjob_idstepswith) input.\n \n ## `jobs.<job_id>.steps[*].env`\n "
+        }
+      ]
+    },
+    {
+      "sha": "cf92b110a14d3a678ffaad6cf270ed2f0de15952",
+      "title": "Align alt text with seven GitHub Docs screenshots (#47230)",
+      "url": "https://github.com/github/docs/commit/cf92b110a14d3a678ffaad6cf270ed2f0de15952",
+      "date": "2026-12-07T12:25:50Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/run-queries-at-scale.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/run-queries-at-scale",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -120,7 +120,7 @@ You can export your results for further analysis or to discuss them with collabo\n \n 1. In the \"Variant Analysis Repositories\" view, click the \"Add list\" icon.\n \n-    ![Screenshot of the \"Variant Analysis Results\" view. The \"add-list\" icon is highlighted in dark orange.](/assets/images/help/security/codeql-for-vs-code-add-list.png)\n+    ![Screenshot of the \"Variant Analysis Repositories\" view. The \"add-list\" icon is highlighted in dark orange.](/assets/images/help/security/codeql-for-vs-code-add-list.png)\n \n 1. Type a name for the new list and press **Enter**.\n "
+        },
+        {
+          "path": "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/use-the-model-editor.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/use-the-model-editor",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -113,7 +113,7 @@ This section uses an open source Java project called \"sofa-jraft\" as an example.\n \n 1. Click **View** associated with a method to show its definition.\n \n-    ![Screenshot of \"Dependency mode\" with one model for \"com.alipay.sofa.jraft.option.BallotBoxOptions.getClosureQueue()\". The \"+\" button is outlined.](/assets/images/help/security/codeql-for-vs-code-model-dependency-mode-expanded.png)\n+    ![Screenshot of \"Dependency mode\" with one model for \"com.alipay.sofa.jraft.option.BallotBoxOptions.getClosureQueue()\". \"View\" is outlined.](/assets/images/help/security/codeql-for-vs-code-model-dependency-mode-expanded.png)\n \n 1. When you have determined how to model the method, define the \"Model type\".\n \n@@ -144,7 +144,7 @@ The editor will create a separate model file for each package that you model.\n \n Some methods support more than one data flow. It is important to model all the data flows for a method, otherwise you cannot detect all the potential problems associated with using the method. First you model one data flow for the method, and then use the **+** button in the method row to specify a second data flow model.\n \n-![Screenshot of the \"Dependency mode\" view with public methods available in \"com.alipay.soft.jraft.option\". A \"View\" option is outlined in orange.](/assets/images/help/security/codeql-for-vs-code-model-dependency-mode-plus.png)\n+![Screenshot of the \"Dependency mode\" view with public methods available in \"com.alipay.sofa.jraft.option\". The \"+\" but"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-08T12:46:20.420212+00:00"
+}
