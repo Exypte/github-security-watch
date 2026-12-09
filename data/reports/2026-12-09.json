@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-09",
+  "since": "2026-12-08T12:46:20.420212+00:00",
+  "summary": "### TL;DR\n- **Deadline:** Starting **February 1, 2027**, Dependabot jobs on self-hosted runners require **Docker Engine 23.0.0 or higher**. Jobs on older Docker versions will fail. ([source](https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/))\n- GitHub now **turns off Dependabot alerts on most repositories with no activity in the past year**. Existing alerts are archived, not deleted. ([source](https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/))\n- **Secret scanning of GitHub Actions workflow logs is GA** for GitHub Enterprise Cloud with Secret Protection or Advanced Security. It is off by default. ([source](https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/))\n- Custom pattern dry runs can now be managed through the **REST API**. ([source](https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/))\n\n### Action required\n- **Upgrade Docker on Dependabot self-hosted runners by February 1, 2027.** ([source](https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/))\n  - Docker Engine 23.0.0+ will be required for Dependabot updates on self-hosted runners.\n  - The same applies to air-gapped machines that manually pull Dependabot images.\n  - If you use Actions Runner Controller in dind mode, check the version of your `docker:dind` image. The chart's default, unpinned tag already meets the requirement.\n- **Check repos that rely on Dependabot alerts but rarely change.** This is effective now on github.com and GHE.com with data residency. It does not apply to GHES. ([source](https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/))\n  - Repos count as inactive after one year without a push to any branch or tag, repo creation, or turning on Dependabot alerts. Their alerts are turned off and archived.\n  - Any push, or re-enabling alerts in settings, restores the archived alerts and restarts the one-year clock.\n  - To keep alerts on regardless of activity, use an enforced security configuration that enables Dependabot alerts. Alternatively, use an enterprise policy that doesn't let repository admins toggle alerts.\n\n### Security improvements\n- **Secret scanning for Actions workflow logs (GA).** ([source](https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/))\n  - **What it does:** When a workflow run completes, its logs are checked for supported provider secrets that Actions masking didn't hide. Filter alerts with `location:actions-logs`.\n  - **How to enable:** Enterprise owners go to Enterprise settings \u2192 Policies \u2192 Advanced Security \u2192 \"Secret scanning for Actions workflow logs\" and set \"All repositories\" to Enabled. It only applies to repos with secret scanning enabled.\n  - **Limitations:**\n    - Only runs that complete after you enable it are scanned. Existing logs are not.\n    - Generic patterns, custom patterns, and AI-detected secrets are not included.\n    - Private and internal repos are capped at 10 alerts per secret type per workflow, and closed alerts count toward the cap.\n    - Free public-repo secret scanning does not include log scanning.\n  - **Important:** Alerts don't remove credentials from logs. Rotate the exposed credential and check other runs of the same workflow.\n- **Custom pattern dry runs via REST API (GA).** ([source](https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/))\n  - Start, check, and cancel dry runs of up to 100 unpublished custom patterns per request, using POST/GET/DELETE on `.../secret-scanning/custom-patterns/dry-runs`. If any pattern fails validation, the batch doesn't start.\n  - Scope: organization runs cover all eligible repos or up to 10 selected; enterprise runs need 1\u201310 selected repos.\n  - Completion notifications come through the `secret_scanning_custom_pattern` webhook (`bulk_dry_run_completed` action).\n  - Enterprise endpoints require a classic PAT with `admin:enterprise`. Fine-grained tokens and GitHub Apps are not supported.\n  - Publishing a pattern is still done in the UI.\n- **New Lightfield detector and fewer Google false positives.** ([source](https://blog.github.com/changelog/2026-12-08-secret-scanning-adds-lightfield-cuts-google-false-positives-ga/))\n  - New secret type: `lightfield_api_key`.\n  - `google_api_key` no longer matches non-secret API keys published in Google Cloud SDK tooling.\n\n### Docs changes worth reading\n- **CodeQL config file failure behavior is now documented.** If a custom CodeQL configuration file is invalid or cannot be loaded, the analysis **fails**. It does not silently fall back to defaults. This is worth knowing if you load configs from external private repos with `external-repository-token`. ([docs](https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options), [commit](https://github.com/github/docs/commit/5cff13586ec431f177bb821e618aebb759c8bbb2))",
+  "note": null,
+  "changelog": [
+    {
+      "title": "Dependabot self-hosted runners will require Docker 23+",
+      "url": "https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/",
+      "published": "2026-12-08T22:21:55+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Starting February 1, 2027, Dependabot updates on self-hosted runners using Docker will require Docker Engine 23.0.0 or higher (released February 2023). If you manually pull Dependabot images for an air-gapped instance, that machine must also run Docker 23.0.0 or higher. Dependabot self-hosted jobs on older Docker versions will fail once the requirement takes effect. Check the Docker Engine version on your runners and upgrade if needed. If you use Actions Runner Controller in dind mode, check the version of your docker:dind image. The chart's default, unpinned tag already meets this requirement. To learn more, see the self-hosted runner requirements and the GitHub Enterprise Server runner requirements . The post Dependabot self-hosted runners will require Docker 23+ appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Dependabot alerts now pause on inactive repositories",
+      "url": "https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/",
+      "published": "2026-12-08T21:56:45+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "GitHub now turns off Dependabot alerts on most repositories with no activity in the past year. Their existing alerts are archived, not deleted, and you can restore them at any time. With vulnerability discovery and alert volume growing quickly, this keeps Dependabot fast and reliable for the repositories you\u2019re actively developing. What counts as activity GitHub counts any of these as activity: Pushing to any branch or tag Creating the repository Turning on Dependabot alerts Turn alerts back on Any push to the repository automatically turns Dependabot alerts back on. You can also turn them on in the repository\u2019s settings. Either way, GitHub restores the archived alerts, and the one-year clock starts over. Keep alerts on regardless of activity GitHub won\u2019t turn off alerts on repositories with an enforced security configuration that enables Dependabot alerts. It also skips repositories in enterprises whose Dependabot alerts policy doesn\u2019t allow repository administrators to enable or disable alerts. This change applies to all plans on github.com and to GitHub Enterprise Cloud with data residency. For data residency customers, archived alerts are stored in the same region as the rest of your enterprise\u2019s data. It doesn\u2019t apply to GitHub Enterprise Server. Learn more about managing Dependabot alerts . The post Dependabot alerts now pause on inactive repositories appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Manage custom pattern dry runs via REST API",
+      "url": "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/",
+      "published": "2026-12-08T21:56:25+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now start, monitor, and request cancellation of secret scanning custom pattern dry runs with the REST API. What's new A single request dry runs up to 100 unpublished custom patterns. If any pattern fails validation, the batch doesn't start. Organization dry runs scan all eligible repositories or up to 10 that you select. Enterprise dry runs require 1 to 10 selected eligible repositories. Repositories must have secret scanning enabled. Per-pattern results include status, match counts, and an indication when the result limit is reached. The following endpoints are generally available: POST .../secret-scanning/custom-patterns/dry-runs starts a dry run. GET .../secret-scanning/custom-patterns/dry-runs/{dry_run_id} gets the run status and per-pattern match counts. DELETE .../secret-scanning/custom-patterns/dry-runs/{dry_run_id} requests cancellation of an active dry run. The custom pattern list endpoints include each pattern's latest dry-run metadata when available and support the dry_run_status filter. Completion emails summarize the run for the user who started it. To receive completion notifications, subscribe to the secret_scanning_custom_pattern webhook event and handle the bulk_dry_run_completed action. Access and availability Repository administrators, organization owners, and organization security managers can manage dry runs at their respective scopes. Enterprise endpoints are available to enterprise owners or enterprise security managers who also have permission to manage secret scanning in the organizations that own the selected repositories. Custom patterns are available for organization-owned repositories on GitHub Team or GitHub Enterprise with GitHub Secret Protection enabled. Enterprise-level endpoints require a personal access token (classic) with the admin:enterprise scope and don't support fine-grained tokens or GitHub Apps. Publishing a custom pattern is still completed in the UI. Learn more Learn more in the REST API documentation for secret scanning custom patterns and about defining custom patterns . The post Manage custom pattern dry runs via REST API appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Secret scanning for GitHub Actions workflow logs is generally available",
+      "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/",
+      "published": "2026-12-08T21:48:06+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Secret scanning alerts for GitHub Actions workflow logs are now generally available. They flag supported secrets exposed in workflow logs, in addition to the masking that Actions already applies. Alerts When a workflow run completes, secret scanning checks its logs for supported provider patterns and creates alerts in your repository. Filter your repository's secret scanning alerts by location:actions-logs to find them. Alerts don't remove credentials from logs, so rotate the credential and check other runs of the same workflow for additional exposures. Only workflow runs that complete after you enable the feature are scanned. Previously existing logs aren't scanned. Generic patterns, custom patterns, and AI-detected secrets aren't included. In private and internal repositories, secret scanning opens up to 10 alerts per secret type in each workflow. Closed alerts count toward the limit. This limit doesn't apply to public repositories. Existing Actions masking Actions masking isn't new and applies to everyone, with or without GitHub Secret Protection or GitHub Advanced Security. Before storing logs, Actions masks secrets passed to the job, GITHUB_TOKEN , add-mask values, and recognized credential formats, including: Provider Already masked by Actions (examples) GitHub 40-character classic personal access tokens; 93-character fine-grained personal access tokens Azure Identifiable Storage and Cosmos DB keys npm npm_ tokens with a 36-character suffix NuGet oy2 API keys Masked values don't create alerts; supported provider secrets that stay visible can. Enablement Secret scanning alerts for GitHub Actions workflow logs are now generally available to GitHub Enterprise Cloud customers with GitHub Secret Protection or GitHub Advanced Security. Enterprise owners can enable \"Secret scanning for Actions workflow logs\" in enterprise settings under Policies > Advanced Security , by setting \"All repositories\" to Enabled . The policy is off by default and applies only to repositories with secret scanning enabled. Free secret scanning for public repositories doesn't include workflow log scanning. Learn more Learn more in Secrets detected in GitHub Actions workflow logs . The post Secret scanning for GitHub Actions workflow logs is generally available appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "New Lightfield detector, fewer Google false positives",
+      "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-adds-lightfield-cuts-google-false-positives-ga/",
+      "published": "2026-12-08T19:32:08+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "This update expands secret scanning's detection coverage: New detector: Lightfield secrets are now detected. Fewer false positives: Google detectors include additional false-positive filtering. Detectors added Secret scanning now automatically detects the following new secret type in your repositories. Provider Secret type Lightfield lightfield_api_key Partner secrets are automatically reported to the secret issuer when found in public repositories through the secret scanning partnership program . User secrets generate secret scanning alerts when found in public or private repositories. False positives reduced The following detector improvements reduce false-positive matches for supported secrets. Provider Secret type Improvement Google google_api_key Exclude non-secret API keys published in Google Cloud SDK tooling. These updates are free for public repositories and available for organization-owned private and internal repositories with GitHub Secret Protection. Learn more Learn more about secret scanning and see the full list of supported secrets in our documentation. The post New Lightfield detector, fewer Google false positives appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "f8cddd70cbdf4ea08e5858cb71a7ebae0634e0f6",
+      "title": "fix: Fix credential cleanup and secret scanning command examples (#47275)",
+      "url": "https://github.com/github/docs/commit/f8cddd70cbdf4ea08e5858cb71a7ebae0634e0f6",
+      "date": "2026-12-09T09:25:12Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/secure-at-scale/configure-enterprise-security/establish-complete-coverage/enabling-github-advanced-security-for-your-enterprise.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-enterprise-security/establish-complete-coverage/enabling-github-advanced-security-for-your-enterprise",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -84,7 +84,7 @@ For example, you can enable any {% data variables.product.prodname_AS %} feature\n         * Enter the following command:\n \n            ```shell copy\n-           ghe-config app.secret-scanning.validity-checks-available-on-instance true`\n+           ghe-config app.secret-scanning.validity-checks-available-on-instance true\n            ```\n \n          * To check whether outbound connection is possible, use:"
+        }
+      ]
+    },
+    {
+      "sha": "5cff13586ec431f177bb821e618aebb759c8bbb2",
+      "title": "Document failure behavior for custom CodeQL configuration files (#64560)",
+      "url": "https://github.com/github/docs/commit/5cff13586ec431f177bb821e618aebb759c8bbb2",
+      "date": "2026-12-08T21:23:10Z",
+      "files": [
+        {
+          "path": "content/code-security/reference/code-scanning/workflow-configuration-options.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -385,7 +385,7 @@ If the configuration file is located in an external private repository and you a\n     external-repository-token: {% raw %}${{ secrets.ACCESS_TOKEN }}{% endraw %}\n ```\n \n-The settings in the configuration file are written in YAML format.\n+The settings in the configuration file are written in YAML format. If the configuration file is invalid or cannot be loaded, the analysis fails.\n \n ### Specifying {% data variables.product.prodname_codeql %} query packs\n "
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-09T14:10:20.565952+00:00"
+}
