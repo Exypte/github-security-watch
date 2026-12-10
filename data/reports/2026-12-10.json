@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-10",
+  "since": "2026-12-09T14:10:20.565952+00:00",
+  "summary": "### TL;DR\n- **Agentic autofix now opens regular pull requests instead of draft PRs.** A [new tutorial](https://docs.github.com/en/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests) explains the limits of its validation and says to confirm each fix before merging. ([commit](https://github.com/github/docs/commit/152413336fd1cc1b7bbbe3f31a35d6afe5174499))\n- **SARIF uploads from `pull_request` workflows no longer need `security-events: write` on `GITHUB_TOKEN`.** The docs now state this exception explicitly. It applies only to uploading results for that pull request. ([docs](https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options))\n- **Copilot code review has a new repository setting to filter comments by severity.** This is generally available. ([changelog](https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/))\n- **The GitHub Copilot app can now work with Office files (public preview).** It is on by default for Copilot for Individuals and off by default for Business and Enterprise plans. ([changelog](https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/))\n\n### Action required\nNothing this time.\n\n### Security improvements\n- **Severity filters for Copilot code review (GA).** Repository admins can choose which comments Copilot posts:\n  - Show all comments (the default)\n  - Show medium and high\n  - Show high only\n\n  The setting is under *Settings \u2192 Copilot \u2192 Code review*. It is available on all plans that include Copilot code review: Pro, Pro+, Max, Business and Enterprise. Higher thresholds cut noise, but low-severity findings will no longer be posted. ([changelog](https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/))\n- **Office files in the GitHub Copilot app (public preview).** This feature is controlled by Copilot policy.\n  - It is enabled by default for Copilot for Individuals and disabled by default for Business and Enterprise.\n  - Users sign in with a Microsoft account. File access is enforced through Microsoft 365 permissions.\n  - New files are saved to OneDrive.\n  - Users with a Microsoft 365 Copilot license can have Copilot create or edit files directly.\n\n  Admins should check the policy before enabling it for their organization. ([changelog](https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/))\n\n### Docs changes worth reading\n- **New tutorial: Reviewing agentic autofix pull requests.**\n  - Copilot validates its fixes by running CodeQL with the `code-scanning` query suite against the PR.\n  - A passing validation does not guarantee the vulnerability is fully resolved or that the change is safe to merge.\n  - Validation can't confirm fixes for alerts from custom CodeQL queries, the `security-extended` suite, or third-party tools.\n\n  ([tutorial](https://docs.github.com/en/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests), [commit](https://github.com/github/docs/commit/152413336fd1cc1b7bbbe3f31a35d6afe5174499))\n- **Agentic autofix opens non-draft PRs.** The docs now say \"pull request\" where they previously said \"draft pull request.\" [Resolve alerts](https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts) adds an instruction to confirm the fix resolves the alert before merging. The \"Secure code from commit to production\" journey now includes the review tutorial and raises its time estimate from 30\u201360 to 45\u201390 minutes. Teams relying on draft status as a guard should check their review and merge rules. ([autofix concepts](https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning), [journey](https://docs.github.com/en/code-security/tutorials/secure-code-from-commit-to-production))\n- **SARIF upload permissions.**\n  - When a workflow is triggered by `pull_request`, code scanning can upload results for that PR even if `GITHUB_TOKEN` lacks `security-events: write`.\n  - This exception does not grant that permission for any other operation.\n  - Example workflow comments changed from \"required for all workflows\" to \"required for this workflow.\"\n\n  This is useful for keeping token permissions minimal. ([workflow options](https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options), [upload SARIF](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file), [commit](https://github.com/github/docs/commit/4a89dab00fc8bd801f1bf08fda8dc19756159248))\n- **Actions expression number literals.** The definition changed from \"any JSON number format\" to a specific list:\n  - Decimal integer and floating-point literals, including exponent notation\n  - Hexadecimal literals (`0xff`)\n  - Octal literals (`0o17`)\n\n  Hex and octal prefixes must be lowercase. ([expressions](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions), [commit](https://github.com/github/docs/commit/e8e7f3ec36dbd822bd4a009311c9a89cc74ef002))\n- **Manage environments.** UI button labels are updated to \"Add environment secret\" and \"Add environment variable.\" The guidance is unchanged: environment secrets are available only to jobs using the environment, and only after its protection rules pass. ([docs](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments))",
+  "note": null,
+  "changelog": [
+    {
+      "title": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app",
+      "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+      "published": "2026-12-10T06:51:01+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Not all your work happens in code, and now you can work with Word, Excel, and PowerPoint files without leaving the GitHub Copilot app. Draft a product plan, build a release presentation, or analyze project data in the same place you build software. Working with Office files in the app is in public preview. Ask Copilot to create a file, or give it a link to an existing file in OneDrive or SharePoint. The file opens in a canvas alongside your conversation, where you can review and edit it yourself or ask Copilot to make changes. You can also collaborate with others on the same file and see their changes in real time without leaving the app. This feature is controlled via GitHub Copilot policy and is enabled by default for Copilot for Individuals plans and disabled by default for Copilot for Business and Copilot for Enterprise plans while in public preview. Sign in with your Microsoft account in the GitHub Copilot app to connect and get started. Interacting with files via the canvas uses your Microsoft 365 account. Users who have a Microsoft 365 Copilot license can ask Copilot to create new files or make changes directly in the file. File access is managed and enforced using your Microsoft 365 permissions. New files are saved in OneDrive. Learn more about working with Office files in the GitHub Copilot app . The post Work with Word, Excel and PowerPoint files in the GitHub Copilot app appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Severity filters for GitHub Copilot code review",
+      "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+      "published": "2026-12-09T22:36:10+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now choose which comment severities GitHub Copilot code review posts on your pull requests, using a new repository setting. If minor suggestions make it hard for your team to spot higher-priority feedback, you can now leave those suggestions out without turning off Copilot code review. Show all comments (default) : Copilot continues to post comments at every severity. You don't need to change anything to keep this behavior. Show medium and high : Copilot skips low-severity comments and posts medium-severity and high-severity comments. Show high only : Copilot posts only high-severity comments. To choose a filter, open your repository's settings, select Copilot , then select Code review . You need administrator access to the repository to change this setting. The setting is now generally available on github.com for repositories where Copilot code review is available, including with Copilot Pro, Copilot Pro+, Copilot Max, Copilot Business, and Copilot Enterprise. For more information, see how to customize Copilot code review for a repository . The post Severity filters for GitHub Copilot code review appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "a9920f35688bab0df20364668edcb5c18893b9b7",
+      "title": "Merge pull request #47298 from github/repo-sync",
+      "url": "https://github.com/github/docs/commit/a9920f35688bab0df20364668edcb5c18893b9b7",
+      "date": "2026-12-10T13:45:26Z",
+      "files": [
+        {
+          "path": "content/code-security/concepts/code-scanning/autofix-for-code-scanning.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning",
+          "additions": 4,
+          "deletions": 4,
+          "patch": "@@ -23,7 +23,7 @@ redirect_from:\n * Use {% data variables.copilot.agentic_autofix %} when you want {% data variables.product.prodname_copilot_short %} to investigate and fix one or more alerts for you, end to end.\n * Use {% data variables.copilot.copilot_autofix_short %} when you want a single suggested code change for one alert that you review and apply yourself.\n \n-With {% data variables.copilot.agentic_autofix %}, you assign one or more alerts to {% data variables.product.prodname_copilot_short %}. It explores the codebase, generates a fix, and validates the changes. Then it opens a draft pull request containing the proposed fix.\n+With {% data variables.copilot.agentic_autofix %}, you assign one or more alerts to {% data variables.product.prodname_copilot_short %}. It explores the codebase, generates a fix, and validates the changes. Then it opens a pull request containing the proposed fix.\n \n With {% data variables.copilot.copilot_autofix_short %}, {% data variables.product.prodname_dotcom %} generates a single suggested code change for one supported alert. You can use this suggestion to create a pull request yourself.\n \n@@ -43,16 +43,16 @@ If {% data variables.copilot.agentic_autofix %} isn't enabled for a repository,\n \n ## Using {% data variables.copilot.agentic_autofix %}\n \n-Use {% data variables.copilot.agentic_autofix %} when you want {% data variables.product.prodname_copilot_short %} to investigate one or more alerts and prepare a draft pull request. You can assign"
+        },
+        {
+          "path": "content/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -68,12 +68,12 @@ One assignment creates one agent session and one pull request for the selected a\n \n ### What happens after you assign an alert\n \n-* {% data variables.product.prodname_copilot_short %} typically opens a draft pull request within a few minutes.\n+* {% data variables.product.prodname_copilot_short %} typically opens a pull request within a few minutes.\n * The pull request, authored by {% data variables.product.prodname_copilot_short %}, summarizes the fix and validation steps.\n * Review the agent session log for details, and interact with {% data variables.product.prodname_copilot_short %} there.\n * You can also ask {% data variables.product.prodname_copilot_short %} to iterate by mentioning it in a pull request comment.\n \n-{% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request.\n+{% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request. Before you merge, confirm the fix actually resolves the alert. See [AUTOTITLE](/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests).\n \n You can also assign an alert with the REST API. Set the alert's assignee to `github-agentic-autofix[bot]`. See [AUTOTITLE](/rest/code-scanning/code-scanning#update-a-code-scanning"
+        },
+        {
+          "path": "content/code-security/tutorials/manage-security-alerts/index.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/tutorials/manage-security-alerts",
+          "additions": 1,
+          "deletions": 0,
+          "patch": "@@ -10,4 +10,5 @@ contentType: tutorials\n children:\n   - prioritizing-dependabot-alerts-using-metrics\n   - best-practices-for-participating-in-a-security-campaign\n+  - reviewing-agentic-autofix-pull-requests\n ---"
+        },
+        {
+          "path": "content/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests.md",
+          "status": "added",
+          "url": "https://docs.github.com/en/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests",
+          "additions": 57,
+          "deletions": 0,
+          "patch": "@@ -0,0 +1,57 @@\n+---\n+title: Reviewing agentic autofix pull requests\n+shortTitle: Review agentic autofix pull requests\n+intro: 'Review proposed fixes from {% data variables.copilot.agentic_autofix %} and decide whether they resolve vulnerabilities before merging.'\n+allowTitleToDifferFromFilename: true\n+product: '{% data reusables.rai.code-scanning.gated-feature-agentic-autofix %}'\n+versions:\n+  fpt: '*'\n+  ghec: '*'\n+contentType: tutorials\n+category:\n+  - Find and fix code vulnerabilities\n+---\n+\n+When you assign a {% data variables.product.prodname_code_scanning %} alert to {% data variables.product.prodname_copilot_short %}, {% data variables.copilot.agentic_autofix %} investigates the code and opens a pull request with a proposed fix. The pull request description summarizes the fix and validation steps.\n+\n+## How agentic autofix validates fixes\n+\n+To validate its fix, {% data variables.product.prodname_copilot_short %} runs {% data variables.product.prodname_codeql %} against the pull request with the `code-scanning` query suite. A successful validation suggests the fix addresses the alert, but it doesn't guarantee that the vulnerability is fully resolved or that the changes are safe to merge.\n+\n+This validation has limits:\n+\n+* It can't confirm fixes for alerts from custom {% data variables.product.prodname_codeql %} queries, the `security-extended` query suite, or third-party tools.\n+* It works on a best-effort basis. If it can't validate a fix, or thinks the alert might"
+        },
+        {
+          "path": "content/code-security/tutorials/secure-code-from-commit-to-production.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/tutorials/secure-code-from-commit-to-production",
+          "additions": 4,
+          "deletions": 3,
+          "patch": "@@ -48,12 +48,13 @@ journeyTracks:\n       - href: '/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization'\n       - href: '/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/set-merge-protection'\n   - id: 'remediate-at-scale'\n-    title: 'Resolve alerts with draft pull requests'\n-    description: 'Assign alerts to {% data variables.copilot.agentic_autofix_caps %}. It investigates each alert and opens a draft pull request with a proposed fix, ready for your team to review and merge under your existing rules. Track remediation progress across your organization with security campaigns.'\n-    timeCommitment: '30\u201360 minutes'\n+    title: 'Resolve alerts with pull requests'\n+    description: 'Assign alerts to {% data variables.copilot.agentic_autofix_caps %}. It investigates each alert and opens a pull request with a proposed fix, ready for your team to review and merge under your existing rules. Track remediation progress across your organization with security campaigns.'\n+    timeCommitment: '45\u201390 minutes'\n     guides:\n       - href: '/code-security/concepts/code-scanning/autofix-for-code-scanning'\n       - href: '/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts'\n+      - href: '/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests'\n       - href: '/code-security/concepts/security-at-scale/about-security-campaigns'\n   - "
+        }
+      ]
+    },
+    {
+      "sha": "4a89dab00fc8bd801f1bf08fda8dc19756159248",
+      "title": "Document that `pull_request` can upload SARIF without `security-events: write` (#47261)",
+      "url": "https://github.com/github/docs/commit/4a89dab00fc8bd801f1bf08fda8dc19756159248",
+      "date": "2026-12-10T12:07:46Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -82,7 +82,7 @@ jobs:\n   build:\n     runs-on: ubuntu-latest\n     permissions:\n-      # required for all workflows\n+      # required for this workflow\n       security-events: write\n       # only required for workflows in private repositories\n       actions: read\n@@ -123,7 +123,7 @@ jobs:\n   build:\n     runs-on: ubuntu-latest\n     permissions:\n-      # required for all workflows\n+      # required for this workflow\n       security-events: write\n       # only required for workflows in private repositories\n       actions: read"
+        },
+        {
+          "path": "content/code-security/reference/code-scanning/workflow-configuration-options.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options",
+          "additions": 2,
+          "deletions": 0,
+          "patch": "@@ -48,6 +48,8 @@ Additionally, when an `on:push` scan returns results that can be mapped to an op\n \n ### Scanning pull requests\n \n+When a workflow is triggered by the `pull_request` event, {% data variables.product.prodname_code_scanning %} can upload results for that pull request even if `GITHUB_TOKEN` doesn't have `security-events: write`. This exception doesn't grant the token `security-events: write` for other operations.\n+\n The default {% data variables.code-scanning.codeql_workflow %} uses the `pull_request` event to trigger a code scan on pull requests targeted against the default branch. {% ifversion ghes %}The `pull_request` event is not triggered if the pull request was opened from a private fork.{% else %}If a pull request is from a private fork, the `pull_request` event will only be triggered if you've selected the \"Run workflows from fork pull requests\" option in the repository settings. For more information, see [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#enabling-workflows-for-forks-of-private-repositories).{% endif %}\n \n For more information about the `pull_request` event, see [AUTOTITLE](/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)."
+        }
+      ]
+    },
+    {
+      "sha": "152413336fd1cc1b7bbbe3f31a35d6afe5174499",
+      "title": "Add tutorial for reviewing agentic autofix pull requests (#64842)",
+      "url": "https://github.com/github/docs/commit/152413336fd1cc1b7bbbe3f31a35d6afe5174499",
+      "date": "2026-12-10T09:19:40Z",
+      "files": [
+        {
+          "path": "content/code-security/concepts/code-scanning/autofix-for-code-scanning.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning",
+          "additions": 4,
+          "deletions": 4,
+          "patch": "@@ -23,7 +23,7 @@ redirect_from:\n * Use {% data variables.copilot.agentic_autofix %} when you want {% data variables.product.prodname_copilot_short %} to investigate and fix one or more alerts for you, end to end.\n * Use {% data variables.copilot.copilot_autofix_short %} when you want a single suggested code change for one alert that you review and apply yourself.\n \n-With {% data variables.copilot.agentic_autofix %}, you assign one or more alerts to {% data variables.product.prodname_copilot_short %}. It explores the codebase, generates a fix, and validates the changes. Then it opens a draft pull request containing the proposed fix.\n+With {% data variables.copilot.agentic_autofix %}, you assign one or more alerts to {% data variables.product.prodname_copilot_short %}. It explores the codebase, generates a fix, and validates the changes. Then it opens a pull request containing the proposed fix.\n \n With {% data variables.copilot.copilot_autofix_short %}, {% data variables.product.prodname_dotcom %} generates a single suggested code change for one supported alert. You can use this suggestion to create a pull request yourself.\n \n@@ -43,16 +43,16 @@ If {% data variables.copilot.agentic_autofix %} isn't enabled for a repository,\n \n ## Using {% data variables.copilot.agentic_autofix %}\n \n-Use {% data variables.copilot.agentic_autofix %} when you want {% data variables.product.prodname_copilot_short %} to investigate one or more alerts and prepare a draft pull request. You can assign"
+        },
+        {
+          "path": "content/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -68,12 +68,12 @@ One assignment creates one agent session and one pull request for the selected a\n \n ### What happens after you assign an alert\n \n-* {% data variables.product.prodname_copilot_short %} typically opens a draft pull request within a few minutes.\n+* {% data variables.product.prodname_copilot_short %} typically opens a pull request within a few minutes.\n * The pull request, authored by {% data variables.product.prodname_copilot_short %}, summarizes the fix and validation steps.\n * Review the agent session log for details, and interact with {% data variables.product.prodname_copilot_short %} there.\n * You can also ask {% data variables.product.prodname_copilot_short %} to iterate by mentioning it in a pull request comment.\n \n-{% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request.\n+{% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request. Before you merge, confirm the fix actually resolves the alert. See [AUTOTITLE](/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests).\n \n You can also assign an alert with the REST API. Set the alert's assignee to `github-agentic-autofix[bot]`. See [AUTOTITLE](/rest/code-scanning/code-scanning#update-a-code-scanning"
+        },
+        {
+          "path": "content/code-security/tutorials/manage-security-alerts/index.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/tutorials/manage-security-alerts",
+          "additions": 1,
+          "deletions": 0,
+          "patch": "@@ -10,4 +10,5 @@ contentType: tutorials\n children:\n   - prioritizing-dependabot-alerts-using-metrics\n   - best-practices-for-participating-in-a-security-campaign\n+  - reviewing-agentic-autofix-pull-requests\n ---"
+        },
+        {
+          "path": "content/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests.md",
+          "status": "added",
+          "url": "https://docs.github.com/en/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests",
+          "additions": 57,
+          "deletions": 0,
+          "patch": "@@ -0,0 +1,57 @@\n+---\n+title: Reviewing agentic autofix pull requests\n+shortTitle: Review agentic autofix pull requests\n+intro: 'Review proposed fixes from {% data variables.copilot.agentic_autofix %} and decide whether they resolve vulnerabilities before merging.'\n+allowTitleToDifferFromFilename: true\n+product: '{% data reusables.rai.code-scanning.gated-feature-agentic-autofix %}'\n+versions:\n+  fpt: '*'\n+  ghec: '*'\n+contentType: tutorials\n+category:\n+  - Find and fix code vulnerabilities\n+---\n+\n+When you assign a {% data variables.product.prodname_code_scanning %} alert to {% data variables.product.prodname_copilot_short %}, {% data variables.copilot.agentic_autofix %} investigates the code and opens a pull request with a proposed fix. The pull request description summarizes the fix and validation steps.\n+\n+## How agentic autofix validates fixes\n+\n+To validate its fix, {% data variables.product.prodname_copilot_short %} runs {% data variables.product.prodname_codeql %} against the pull request with the `code-scanning` query suite. A successful validation suggests the fix addresses the alert, but it doesn't guarantee that the vulnerability is fully resolved or that the changes are safe to merge.\n+\n+This validation has limits:\n+\n+* It can't confirm fixes for alerts from custom {% data variables.product.prodname_codeql %} queries, the `security-extended` query suite, or third-party tools.\n+* It works on a best-effort basis. If it can't validate a fix, or thinks the alert might"
+        },
+        {
+          "path": "content/code-security/tutorials/secure-code-from-commit-to-production.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/tutorials/secure-code-from-commit-to-production",
+          "additions": 4,
+          "deletions": 3,
+          "patch": "@@ -48,12 +48,13 @@ journeyTracks:\n       - href: '/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization'\n       - href: '/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/set-merge-protection'\n   - id: 'remediate-at-scale'\n-    title: 'Resolve alerts with draft pull requests'\n-    description: 'Assign alerts to {% data variables.copilot.agentic_autofix_caps %}. It investigates each alert and opens a draft pull request with a proposed fix, ready for your team to review and merge under your existing rules. Track remediation progress across your organization with security campaigns.'\n-    timeCommitment: '30\u201360 minutes'\n+    title: 'Resolve alerts with pull requests'\n+    description: 'Assign alerts to {% data variables.copilot.agentic_autofix_caps %}. It investigates each alert and opens a pull request with a proposed fix, ready for your team to review and merge under your existing rules. Track remediation progress across your organization with security campaigns.'\n+    timeCommitment: '45\u201390 minutes'\n     guides:\n       - href: '/code-security/concepts/code-scanning/autofix-for-code-scanning'\n       - href: '/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts'\n+      - href: '/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests'\n       - href: '/code-security/concepts/security-at-scale/about-security-campaigns'\n   - "
+        }
+      ]
+    },
+    {
+      "sha": "e8e7f3ec36dbd822bd4a009311c9a89cc74ef002",
+      "title": "Clarify Actions number literal syntax (#45881)",
+      "url": "https://github.com/github/docs/commit/e8e7f3ec36dbd822bd4a009311c9a89cc74ef002",
+      "date": "2026-12-10T07:49:07Z",
+      "files": [
+        {
+          "path": "content/actions/reference/workflows-and-actions/expressions.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -24,7 +24,7 @@ As part of an expression, you can use `boolean`, `null`, `number`, or `string` d\n |-----------|---------------|\n | `boolean` | `true` or `false` |\n | `null`    | `null` |\n-| `number`  | Any number format supported by JSON. |\n+| `number`  | Decimal integer and floating-point literals, including exponent notation, hexadecimal literals such as `0xff`, and octal literals such as `0o17`. Hexadecimal and octal prefixes must be lowercase. |\n | `string`  | You don't need to enclose strings in `{% raw %}${{{% endraw %}` and `{% raw %}}}{% endraw %}`. However, if you do, you must use single quotes (`'`) around the string. To use a literal single quote, escape the literal single quote using an additional single quote (`''`). Wrapping with double quotes (`\"`) will throw an error. |\n \n Note that in conditionals, falsy values (`false`, `0`, `-0`, `\"\"`, `''`, `null`) are coerced to `false` and truthy (`true` and other non-falsy values) are coerced to `true`."
+        }
+      ]
+    },
+    {
+      "sha": "65a967ce6434515855a9770ffda722cac14dccd1",
+      "title": "Update button labels in Manage environments documentation (#47283)",
+      "url": "https://github.com/github/docs/commit/65a967ce6434515855a9770ffda722cac14dccd1",
+      "date": "2026-12-10T07:34:36Z",
+      "files": [
+        {
+          "path": "content/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -80,12 +80,12 @@ contentType: how-tos\n \n    1. Click **Add rule**.\n 1. Optionally, add environment secrets. These secrets are only available to workflow jobs that use the environment. Additionally, workflow jobs that use this environment can only access these secrets after any configured rules (for example, required reviewers) pass. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/deployments-and-environments#environment-secrets).\n-   1. Under **Environment secrets**, click **Add Secret**.\n+   1. Under **Environment secrets**, click **Add environment secret**.\n    1. Enter the secret name.\n    1. Enter the secret value.\n    1. Click **Add secret**.\n 1. Optionally, add environment variables. These variables are only available to workflow jobs that use the environment, and are only accessible using the [`vars`](/actions/reference/workflows-and-actions/contexts#vars-context) context. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/deployments-and-environments#environment-variables).\n-   1. Under **Environment variables**, click **Add Variable**.\n+   1. Under **Environment variables**, click **Add environment variable**.\n    1. Enter the variable name.\n    1. Enter the variable value.\n    1. Click **Add variable**."
+        }
+      ]
+    },
+    {
+      "sha": "63b619a9ee70658cf0bfb97e0ae15f946b7261c2",
+      "title": "Remove a stray quotation mark (#65156)",
+      "url": "https://github.com/github/docs/commit/63b619a9ee70658cf0bfb97e0ae15f946b7261c2",
+      "date": "2026-12-09T20:45:02Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/viewing-and-managing-ai-scan-alerts.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/viewing-and-managing-ai-scan-alerts",
+          "additions": 2,
+          "deletions": 2,
+          "patch": "@@ -1,5 +1,5 @@\n ---\n-title: Viewing and managing AI Scan alerts on your repository''s default branch\n+title: Viewing and managing AI Scan alerts on your repository's default branch\n shortTitle: 'Manage {% data variables.product.prodname_ai_scan %} backlog alerts'\n intro: 'Run an {% data variables.product.prodname_ai_scan %}, review the alerts in your {% data variables.product.prodname_code_scanning %} backlog, and check fixes for security vulnerabilities.'\n allowTitleToDifferFromFilename: true\n@@ -42,4 +42,4 @@ Use the existing alert assessment and remediation workflows:\n \n After a potential fix is merged into the default branch, repeat the steps in [Running a scan](#running-a-scan). Merging a fix does not automatically trigger another {% data variables.product.prodname_ai_scan %}.\n \n-During {% data variables.release-phases.public_preview %}, an alert only closes automatically after a new scan if the fix changes the exact line of code that triggered the alert. Otherwise, you must manually close the alert.\n\\ No newline at end of file\n+During {% data variables.release-phases.public_preview %}, an alert only closes automatically after a new scan if the fix changes the exact line of code that triggered the alert. Otherwise, you must manually close the alert."
+        }
+      ]
+    },
+    {
+      "sha": "5050fe87f63af412f35b6e4e1663a01688cd0b58",
+      "title": "Merge pull request #65121 from github/repo-sync",
+      "url": "https://github.com/github/docs/commit/5050fe87f63af412f35b6e4e1663a01688cd0b58",
+      "date": "2026-12-09T14:37:50Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/secure-at-scale/configure-enterprise-security/establish-complete-coverage/enabling-github-advanced-security-for-your-enterprise.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-enterprise-security/establish-complete-coverage/enabling-github-advanced-security-for-your-enterprise",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -84,7 +84,7 @@ For example, you can enable any {% data variables.product.prodname_AS %} feature\n         * Enter the following command:\n \n            ```shell copy\n-           ghe-config app.secret-scanning.validity-checks-available-on-instance true`\n+           ghe-config app.secret-scanning.validity-checks-available-on-instance true\n            ```\n \n          * To check whether outbound connection is possible, use:"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-10T16:18:37.878978+00:00"
+}
