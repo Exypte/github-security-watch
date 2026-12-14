@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14",
+  "since": "2026-12-13T15:26:59.299786+00:00",
+  "summary": "### TL;DR\n- No GitHub Changelog entries were published in this period, so there are no new Actions or security announcements.\n- The code coverage setup guide now covers PHP (PHPUnit 9.4+ with Cobertura output). [Source](https://github.com/github/docs/commit/b8745c1f8e2174bef982739a4233c4e600b205dd)\n\n### Action required\nNothing this time.\n\n### Security improvements\nNothing this time.\n\n### Docs changes worth reading\n- **[Set up code coverage](https://docs.github.com/en/code-security/how-tos/maintain-quality-code/set-up-code-coverage)** now includes PHP in its table of supported frameworks. Use PHPUnit 9.4 or later and run `phpunit --coverage-cobertura=coverage.xml` to produce the required Cobertura XML report. PHP teams can now follow the documented coverage workflow instead of working out the conversion themselves. ([commit](https://github.com/github/docs/commit/b8745c1f8e2174bef982739a4233c4e600b205dd))\n\n*Skipped:* The [CodeQL model editor](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/use-the-model-editor) page only had a screenshot's alt text corrected, with no change in substance. ([commit](https://github.com/github/docs/commit/46d01f663ac417d2cbea55cea18891e676ca95be))",
+  "note": null,
+  "changelog": [],
+  "docs": [
+    {
+      "sha": "b8745c1f8e2174bef982739a4233c4e600b205dd",
+      "title": "Add PHP coverage setup instructions (#47279)",
+      "url": "https://github.com/github/docs/commit/b8745c1f8e2174bef982739a4233c4e600b205dd",
+      "date": "2026-12-14T09:56:19Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/maintain-quality-code/set-up-code-coverage.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/maintain-quality-code/set-up-code-coverage",
+          "additions": 2,
+          "deletions": 1,
+          "patch": "@@ -79,6 +79,7 @@ Configure your test framework to output a coverage report in the Cobertura XML f\n | JavaScript/TypeScript | Istanbul / `nyc` | `nyc report --reporter=cobertura` |\n | Ruby | SimpleCov | Add `SimpleCov::Formatter::CoberturaFormatter` |\n | Go | `go test` + `gocover-cobertura` | `go test -coverprofile=cover.out && gocover-cobertura < cover.out > coverage.xml` |\n+| PHP | PHPUnit 9.4+ | `phpunit --coverage-cobertura=coverage.xml` |\n \n > [!TIP]\n > If your framework isn't listed above, check its documentation for Cobertura output support. Many tools either support it directly or can convert to Cobertura XML from other formats.\n@@ -173,4 +174,4 @@ jobs:\n ## Next steps\n \n * For full guidance on viewing and understanding coverage results on pull requests, see [AUTOTITLE](/code-security/how-tos/maintain-quality-code/view-coverage-on-prs).\n-* To view repository-wide coverage and trends, see [AUTOTITLE](/code-security/how-tos/maintain-quality-code/view-repository-coverage).\n\\ No newline at end of file\n+* To view repository-wide coverage and trends, see [AUTOTITLE](/code-security/how-tos/maintain-quality-code/view-repository-coverage)."
+        }
+      ]
+    },
+    {
+      "sha": "46d01f663ac417d2cbea55cea18891e676ca95be",
+      "title": "Correct the highlighted View action in the CodeQL model editor example (#47339)",
+      "url": "https://github.com/github/docs/commit/46d01f663ac417d2cbea55cea18891e676ca95be",
+      "date": "2026-12-14T08:43:56Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/use-the-model-editor.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/use-the-model-editor",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -68,7 +68,7 @@ This section uses an open source Java project called \"sofa-jraft\" as an example.\n \n 1. Click to expand an external API and view the list of calls from the codebase to the external dependency.\n \n-    ![Screenshot of  \"Application mode\" showing the calls to the \"rocksdbjni\" framework. The \"View\" option for the first call is outlined in orange.](/assets/images/help/security/codeql-for-vs-code-model-application-mode-expanded.png)\n+    ![Screenshot of \"Application mode\" showing the calls to the \"rocksdbjni\" framework. The \"View\" option for the third call is outlined in orange.](/assets/images/help/security/codeql-for-vs-code-model-application-mode-expanded.png)\n \n 1. Click **View** associated with an API call or method to show where it is used in your codebase.\n "
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-14T16:47:03.999744+00:00"
+}
