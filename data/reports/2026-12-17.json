@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-17",
+  "since": "2026-12-16T13:07:45.274285+00:00",
+  "summary": "### TL;DR\n- **GitHub CLI 2.108 issues expiring OAuth tokens by default** for new `gh auth login` sign-ins. Existing credentials don't switch automatically, so GitHub strongly recommends signing out and back in. Scripts that cache CLI tokens may break. ([source](https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/))\n- **GitHub Enterprise Importer needs six new outbound IP ranges allowlisted.** They are required starting **January 15, 2027**. ([source](https://blog.github.com/changelog/2026-12-16-adding-new-github-enterprise-importer-gei-ip-ranges-to-support-gc-cus-02-traffic/))\n- **`node20` has been removed from the Actions metadata syntax docs.** `node24` is now the only `runs.using` option listed, which signals that you should move JavaScript actions to Node 24. ([source](https://github.com/github/docs/commit/8daeb6d0c790a2a2a62b86495c778be22fbf3cd0))\n- **Code scanning alerts can now be sent to agentic autofix via a REST API endpoint**, up to 25 alerts per session. ([source](https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/))\n\n### Action required\n- **GEI IP allowlists (deadline: January 15, 2027).** If you restrict access to source or destination orgs, or to blob storage used for migrations, an outdated allowlist can block migrations.\n  - Add these ranges: `9.234.106.48/28`, `9.234.98.160/28`, `9.234.98.176/28`, `9.234.105.0/28`, `172.170.1.32/28`, `40.78.161.32/28`.\n  - Keep the existing ranges during the transition. GitHub plans to retire the older ranges after January 15, 2027.\n  - The full current list is in the `github_enterprise_importer` field of the Meta REST API.\n  - ([source](https://blog.github.com/changelog/2026-12-16-adding-new-github-enterprise-importer-gei-ip-ranges-to-support-gc-cus-02-traffic/))\n- **GitHub CLI token handling:**\n  - Run `gh auth logout` and then `gh auth login` to switch to expiring tokens.\n  - Update any script or extension that saves a copy of the CLI token to call `gh auth token` when it needs one instead. GitHub CLI can't refresh a copy your script has already stored.\n  - For Git over HTTPS, run `gh auth setup-git`. Git 2.46 or later is recommended.\n  - The `--expiring` flag is now deprecated. To opt out, use `--no-expiring` or set `expiring_credentials` to `disabled`.\n  - On GitHub Enterprise Server versions before 3.23, the CLI falls back to non-expiring tokens.\n  - ([source](https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/))\n- **Actions Node.js runtime.** The metadata syntax reference no longer lists `node20` for `runs.using`. Review custom JavaScript actions that still declare `node20` and plan to move them to `node24`. The provided data does not include an enforcement date. ([source](https://github.com/github/docs/commit/8daeb6d0c790a2a2a62b86495c778be22fbf3cd0))\n\n### Security improvements\n- **Short-lived CLI OAuth tokens by default.** GitHub CLI refreshes these tokens automatically, which limits how long a leaked token can be used.\n  - Available on github.com, ghe.com, and GitHub Enterprise Server 3.23 and later.\n  - Tokens you supply yourself aren't affected.\n  - ([source](https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/))\n- **Agentic autofix via REST API.**\n  - **How it works:** send `POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes` with an `alert_numbers` array of 1\u201325 alerts from the same repository. A `202 Accepted` response means the session has been queued.\n  - **Requirements:** write access, permission to manage code scanning alerts, and agentic autofix enabled for the repository.\n  - **Availability:** GitHub Code Security and GitHub Advanced Security customers on GitHub Enterprise Cloud, including data residency. Not available on GitHub Enterprise Server.\n  - ([source](https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/))\n\n### Docs changes worth reading\n- **[Resolve code scanning alerts](https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts).** A new section explains how to assign 1\u201325 alerts to agentic autofix through the dedicated REST endpoint. The previous guidance has been removed. It told you to assign an alert by setting its assignee to `github-agentic-autofix[bot]` via the update-alert API. If your automation uses that method, review it against the new endpoint. ([commit](https://github.com/github/docs/commit/3b80f59c75922f67d23cb2d2f0e30e515e9ab29c))\n- **[Metadata syntax for GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax).** The \"Use `node20` for Node.js v20\" option has been removed from `runs.using`, leaving only `node24`. The commit is titled \"GitHub actions node20 deprecated.\" ([commit](https://github.com/github/docs/commit/8daeb6d0c790a2a2a62b86495c778be22fbf3cd0))",
+  "note": null,
+  "changelog": [
+    {
+      "title": "GitHub Copilot is now generally available in Xcode",
+      "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+      "published": "2026-12-17T01:09:56+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "With Xcode 27.3, you can use GitHub Copilot directly in Xcode's built-in coding assistant without installing a beta version of Xcode. This integration brings Copilot's agentic coding capabilities into your native Xcode workflow, helping you write code, explore your codebase, and make changes across files. The existing GitHub Copilot for Xcode extension remains available as a separate option. Get started Update to Xcode 27.3, then navigate to Xcode > Settings > Intelligence to configure GitHub Copilot. All Copilot plans are supported. For more information, see Setting up coding intelligence in Xcode . Share your feedback Have feedback? Share it in the GitHub Copilot for Xcode repository or through Apple Feedback Assistant . The post GitHub Copilot is now generally available in Xcode appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "GitHub CLI: Expiring tokens by default for new sign-ins",
+      "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
+      "published": "2026-12-16T21:58:26+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "Starting with GitHub CLI 2.108, when you sign in with gh auth login through the OAuth device flow in your browser, GitHub CLI will request short-lived OAuth access tokens by default. Since October, you've been able to opt in to expiring tokens . GitHub CLI automatically refreshes them when needed, so you can stay signed in while limiting how long a leaked access token can be used. Sign in again to switch Your existing credentials won't automatically change. We strongly recommend that you sign out with gh auth logout , then sign in again with gh auth login to switch to expiring tokens. You no longer need the --expiring flag. Using expiring tokens with Git If you use Git over HTTPS, use gh auth setup-git to configure GitHub CLI as your credential helper so it can refresh tokens for Git. We recommend Git 2.46 or later so GitHub CLI can tell credential caching helpers not to store expiring tokens. See using expiring tokens with Git for details. Things to watch out for If a script or extension needs your CLI access token, retrieve it with gh auth token when needed instead of caching it. GitHub CLI refreshes the token it manages, but it can't update a copy your script has already saved. Who can use it Expiring tokens are available on github.com, ghe.com, and GitHub Enterprise Server 3.23 and later. On earlier versions of GitHub Enterprise Server, GitHub CLI falls back to a non-expiring token. The new default applies to new OAuth sign-ins. Tokens you supply yourself aren't affected. Opting out If you need a non-expiring token, use gh auth login --no-expiring , or set expiring_credentials to disabled in your GitHub CLI configuration. The --expiring flag of gh auth login is now deprecated. For troubleshooting or to share feedback, see the pinned expiring tokens issue in the cli/cli repository . The post GitHub CLI: Expiring tokens by default for new sign-ins appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Enterprise teams now support up to 15,000 members",
+      "url": "https://blog.github.com/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/",
+      "published": "2026-12-16T21:24:56+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now manage access and assign GitHub Copilot seats to larger groups without splitting them across multiple enterprise teams. On GitHub Enterprise Cloud, the default limit has tripled from 5,000 to 15,000 members for all enterprise teams, with no special exception needed. You can still assign each team to up to 1,000 organizations. In a separate upcoming public preview, you will be able to create a team with a higher member limit in exchange for fewer organization assignments. To add members to an existing team or create a new one, see Creating enterprise teams . The post Enterprise teams now support up to 15,000 members appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Assign code scanning alerts to agentic autofix via REST API",
+      "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/",
+      "published": "2026-12-16T19:42:21+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now use the GitHub REST API to assign up to 25 GitHub code scanning alerts from the same repository to a single agentic autofix session. This lets you automate the same workflow as selecting alerts and assigning them to Copilot in the alert list. To get started, send a POST request to /repos/{owner}/{repo}/code-scanning/agentic-autofixes with an alert_numbers array containing the alerts you want to assign. You need write access to the repository, permission to manage code scanning alerts, and agentic autofix enabled for the repository. A 202 Accepted response means the session has been queued. Check out our code scanning docs to learn how to send code scanning alerts to agentic autofix. Agentic autofix is available to GitHub Code Security and GitHub Advanced Security customers on GitHub Enterprise Cloud, including GitHub Enterprise Cloud with data residency. It is not available for GitHub Enterprise Server. The post Assign code scanning alerts to agentic autofix via REST API appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "MCP Apps in the GitHub Copilot app",
+      "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+      "published": "2026-12-16T16:50:08+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now use interactive Model Context Protocol (MCP) Apps in the GitHub Copilot app in public preview. When a tool from a connected server returns an MCP App, you might use it to explore a chart, inspect a dashboard, or fill out a form. You can interact with the app directly in the conversation or open supported views in the session's side panel to keep them visible while you continue chatting. For example, connect the Datadog MCP server to explore an interactive latency chart, or the Excalidraw MCP server to open an interactive architecture diagram without leaving the conversation. To try the preview, connect an MCP server that offers an MCP App. Tools that don't offer an interactive view still work as before. Learn more about Using MCP Apps . The post MCP Apps in the GitHub Copilot app appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "New IP ranges for GitHub Enterprise Importer",
+      "url": "https://blog.github.com/changelog/2026-12-16-adding-new-github-enterprise-importer-gei-ip-ranges-to-support-gc-cus-02-traffic/",
+      "published": "2026-12-16T16:11:41+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "If you've configured an allowlist for migrations to GitHub Enterprise Cloud, you'll need to add six new outbound IP ranges as part of an infrastructure transition: 9.234.106.48/28 9.234.98.160/28 9.234.98.176/28 9.234.105.0/28 172.170.1.32/28 40.78.161.32/28 If you restrict access to a source or destination organization, or to blob storage used for migrations, an outdated allowlist can block your migration. GitHub Enterprise Importer checks allowlists when a migration starts, and these ranges will be required beginning January 15, 2027. Before your next migration: Add the new ranges to the applicable allowlists. Find the comprehensive list of current ranges in the github_enterprise_importer field of the Meta REST API response . Keep your existing migration ranges during the transition. GitHub plans to retire the older ranges after January 15, 2027. For setup instructions, see configuring IP allowlists for migrations . The post New IP ranges for GitHub Enterprise Importer appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Download GitHub Enterprise Server licenses with the REST API",
+      "url": "https://blog.github.com/changelog/2026-12-16-ghes-metered-license-apis-ga/",
+      "published": "2026-12-16T14:49:35+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "GitHub Enterprise owners can now download the latest metered GitHub Enterprise Server license through the REST API. This lets you automate license retrieval without visiting the website or supplying a license reference. Enterprise owners, billing managers, and users granted the custom enterprise billing-read or billing-write permission can use the endpoint on github.com and ghe.com. The API downloads the existing license file; it does not create or renew a license. Learn more about downloading your GitHub Enterprise Server license and the REST API endpoints for licensing . The post Download GitHub Enterprise Server licenses with the REST API appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "3b80f59c75922f67d23cb2d2f0e30e515e9ab29c",
+      "title": "Add new link for agentic autofix API usage (#65277)",
+      "url": "https://github.com/github/docs/commit/3b80f59c75922f67d23cb2d2f0e30e515e9ab29c",
+      "date": "2026-12-16T18:36:03Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts",
+          "additions": 4,
+          "deletions": 2,
+          "patch": "@@ -66,6 +66,10 @@ To assign multiple alerts at once:\n \n One assignment creates one agent session and one pull request for the selected alerts. See [AUTOTITLE](/code-security/how-tos/manage-security-alerts/remediate-alerts-at-scale/fixing-alerts-in-security-campaign).\n \n+### Using {% data variables.copilot.agentic_autofix %} with the {% data variables.product.github %} API\n+\n+You can assign between 1 and 25 alerts to {% data variables.copilot.agentic_autofix %} using the {% data variables.product.github %} REST API. See [AUTOTITLE](/rest/code-scanning/code-scanning#send-code-scanning-alerts-to-agentic-autofix).\n+\n ### What happens after you assign an alert\n \n * {% data variables.product.prodname_copilot_short %} typically opens a pull request within a few minutes.\n@@ -75,8 +79,6 @@ One assignment creates one agent session and one pull request for the selected a\n \n {% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request. Before you merge, confirm the fix actually resolves the alert. See [AUTOTITLE](/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests).\n \n-You can also assign an alert with the REST API. Set the alert's assignee to `github-agentic-autofix[bot]`. See [AUTOTITLE](/rest/code-scanning/code-scanning#update-a-code-scanning-alert).\n-\n {% endif %}\n \n {% ifversion code-scanning-autofix %}"
+        }
+      ]
+    },
+    {
+      "sha": "9056761c7bade7355d3e82f358388c2ba1e23c99",
+      "title": "Update self-hosted runners tab name in workflow documentation (#47310)",
+      "url": "https://github.com/github/docs/commit/9056761c7bade7355d3e82f358388c2ba1e23c99",
+      "date": "2026-12-16T16:07:28Z",
+      "files": [
+        {
+          "path": "content/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow",
+          "additions": 1,
+          "deletions": 1,
+          "patch": "@@ -29,7 +29,7 @@ contentType: how-tos\n {% data reusables.repositories.navigate-to-repo %}\n {% data reusables.repositories.actions-tab %}\n {% data reusables.repositories.repository-runners %}\n-1. Click the **Self hosted** tab at the top of the list of runners.\n+1. Click the **Self-hosted runners** tab at the top of the list of runners.\n 1. Review the list of available self-hosted runners for the repository. This list includes both self-hosted runners and runner scale sets created with {% data variables.product.prodname_actions_runner_controller %}. For more information, see [AUTOTITLE](/actions/concepts/runners/actions-runner-controller).\n {% data reusables.actions.copy-runner-label %}\n "
+        }
+      ]
+    },
+    {
+      "sha": "8daeb6d0c790a2a2a62b86495c778be22fbf3cd0",
+      "title": "GitHub actions node20 deprecated (#47019)",
+      "url": "https://github.com/github/docs/commit/8daeb6d0c790a2a2a62b86495c778be22fbf3cd0",
+      "date": "2026-12-16T15:30:41Z",
+      "files": [
+        {
+          "path": "content/actions/reference/workflows-and-actions/metadata-syntax.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax",
+          "additions": 0,
+          "deletions": 1,
+          "patch": "@@ -162,7 +162,6 @@ runs:\n \n **Required** The runtime used to execute the code specified in [`main`](#runsmain).\n \n-* Use `node20` for Node.js v20.\n * Use `node24` for Node.js v24.\n \n ### `runs.main`"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-17T07:59:33.761952+00:00"
+}
