@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-18",
+  "since": "2026-12-17T07:59:33.761952+00:00",
+  "summary": "### TL;DR\n- **Code Quality now checks billing.** On Team and Enterprise Cloud, enabling GitHub Code Quality on private or internal repos requires billing to be set up. On GitHub Free, Code Quality now skips CodeQL scans on private and internal repos. ([changelog](https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/))\n- **Secret risk assessments show enterprise public leaks (GA, GHEC).** They now show how many secrets public monitoring has attributed to your enterprise, even without GitHub Secret Protection. ([changelog](https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/))\n- **Copilot usage metrics fix.** VS Code agent edits were being double-counted. Totals drop from the December 11, 2026 reports onward. Reports from mid-September through December 10 are not corrected. ([changelog](https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/))\n- **Faster reruns (public preview).** You can rerun failed Actions jobs directly from the new pull request Overview page. ([changelog](https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/))\n\n### Action required\nNo hard deadlines were announced, but these changes affect existing setups:\n- **Code Quality billing prerequisite (Team / GHEC):** To enable Code Quality on private or internal repos, your organization or enterprise needs active billing. Existing settings are left unchanged. If enablement is blocked, check your billing settings. ([changelog](https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/))\n- **Code Quality on GitHub Free:** CodeQL scans for Code Quality are skipped on private and internal repos. Scans resume with the same settings if you upgrade to a paid plan or make the repo public. Free-plan teams relying on these scans should be aware they are no longer running. ([changelog](https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/))\n- **Copilot metrics dashboards:** Expect lower values for `loc_added_sum`, `loc_deleted_sum` and `user_initiated_interaction_count` from the December 11, 2026 reports onward. Reports from mid-September to December 10, 2026 still include the double count. 28-day, weekly and monthly totals will mix old and corrected counts until those days age out. Adjust any baselines or alerting accordingly. Billing is not affected. ([changelog](https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/))\n\n### Security improvements\n- **Enterprise public leaks in secret risk assessments (GA, GHEC):**\n  - Enterprise admins see the parent enterprise's count of publicly leaked secrets in an organization's assessment.\n  - Organization admins and security managers need enterprise-level permissions to see this data.\n  - Secret Protection is not required.\n  \n  ([changelog](https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/))\n- **Code Quality findings via the GitHub MCP server:** A new `list_code_quality_findings` tool lets agents list, sort and page through open or dismissed findings. It works with the existing `get_code_quality_finding` tool to fix issues.\n  - Requires the `code_quality` toolset to be enabled.\n  - Available on Team and GHEC, not GHES.\n  \n  ([changelog](https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/))\n- **Rerun failed Actions jobs from the pull request Overview (public preview):**\n  - Users with write access can choose **Re-run job** for eligible jobs.\n  - Reviews can be dismissed from the review card, with a reason recorded.\n  - Deleted branches can be restored from Activity.\n  \n  ([changelog](https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/))\n- **Copilot cloud customizations via dotfiles:**\n  - Copilot in the cloud can read a `.copilot` directory from a user's dotfiles repo. This brings personal skills, custom agents and custom instructions into cloud sessions across projects.\n  - It is opt-in via **Sync your customizations to the cloud**.\n  - Available on github.com and GHEC now; GHES 3.25 later.\n  - Worth noting for governance: personal agents and instructions will now apply in cloud sessions on your repositories.\n  \n  ([changelog](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/))\n- **Copilot app versions in the usage metrics API:** A new field, `totals_by_copilot_app.last_known_app_version`, appears in per-user reports. Use it to find users on older Copilot app versions. There is no backfill. ([changelog](https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/))\n\n### Docs changes worth reading\n- **Public monitoring requirements and permissions:**\n  - Requirements are now framed as \"one of the following\" license options, drawn from a shared reusable snippet.\n  - Users with permission to manage enterprise security products can now enable public monitoring, alongside enterprise owners and security managers.\n  - Data residency enterprises are still strongly advised to configure a verified domain.\n  \n  ([public monitoring](https://docs.github.com/en/code-security/concepts/secret-security/public-monitoring), [enabling public monitoring](https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-enterprise-security/manage-your-coverage/enabling-public-monitoring-for-your-enterprise), [commit](https://github.com/github/docs/commit/e55136642fc48e1f9f1c542b0c1615cc706c44e9))\n- **Interpreting the secret risk assessment:**\n  - Adds the **Enterprise public leaks** metric: open public monitoring alerts attributed to the enterprise.\n  - The count is enterprise-wide, not per organization.\n  - Seeing it requires enterprise owner, enterprise security manager, or manage-enterprise-security-products permissions.\n  - Enterprises without data residency can preview the count before buying Secret Protection. Data residency enterprises cannot, and receive no alerts until public monitoring is enabled.\n  \n  ([doc](https://docs.github.com/en/code-security/tutorials/secure-your-organization/interpret-secret-risk-assessment))\n- **Enabling Code Quality prerequisites:**\n  - Personal repositories, public or private, cannot enable Code Quality.\n  - Private and internal repos need Team or GHEC with active billing.\n  - Organization-owned public repos need neither a paid plan nor billing.\n  \n  ([doc](https://docs.github.com/en/code-security/how-tos/maintain-quality-code/enable-code-quality), [commit](https://github.com/github/docs/commit/5e9070d76eb8e49157b8561b7d7c9d40eb4c9e5a))\n- **Assign to Copilot for Code Quality findings:** Requires active Code Quality billing. If billing blocks AI usage, the option is unavailable, but you can still view and dismiss findings or open pull requests manually. ([backlog findings](https://docs.github.com/en/code-security/how-tos/maintain-quality-code/fix-backlog-findings), [recent merges](https://docs.github.com/en/code-security/how-tos/maintain-quality-code/fix-findings-in-recent-merges))",
+  "note": null,
+  "changelog": [
+    {
+      "title": "Corrected VS Code agent counts in Copilot usage metrics",
+      "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+      "published": "2026-12-18T00:58:37+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "We fixed a bug in Copilot usage metrics that counted Copilot agent activity in Visual Studio Code twice. Your developers' actual Copilot usage hasn't changed. Only how it's counted has. What you'll see Before the fix, each VS Code agent edit was counted twice: once under the agent_edit feature and again under chat_panel_agent_mode . Some edits were also counted as prompts. Starting with reports for December 11, 2026, each edit counts once, under agent_edit . For VS Code, you'll see these changes: Under chat_panel_agent_mode in feature breakdowns, such as totals_by_feature : loc_added_sum and loc_deleted_sum will go down, because the duplicate lines are gone. user_initiated_interaction_count will go down, because edits no longer count as prompts. Under agent_edit in feature breakdowns, loc_added_sum and loc_deleted_sum will stay about the same. The overall totals for loc_added_sum , loc_deleted_sum , and user_initiated_interaction_count will go down. Why it happened In mid-September 2026, Visual Studio Code moved agent mode to the Copilot SDK. After that, VS Code reported each agent edit through both the SDK and its existing edit telemetry, and usage metrics counted both. We now count VS Code agent edits from the SDK only, the same way we count JetBrains IDEs and Visual Studio. Important notes The scope includes enterprise, organization, and user reports, for both 1-day and 28-day reports. Earlier days aren't corrected. Reports from around mid-September 2026 through December 10, 2026 still include the double count. Until those days age out, 28-day reports and weekly and monthly totals will mix earlier and corrected counts. Billing isn't affected. This only changed how usage metrics are counted. Enterprise owners, enterprise billing managers, organization owners, and anyone with a custom role that grants the View Enterprise Copilot Metrics or View Organization Copilot Metrics permission can access these reports. The Copilot usage metrics policy must be enabled. For field definitions, see the Copilot usage metrics API and export fields reference . The post Corrected VS Code agent counts in Copilot usage metrics appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "GitHub Copilot app versions now available in the usage metrics API",
+      "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+      "published": "2026-12-18T00:46:43+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports. What's new totals_by_copilot_app.last_known_app_version : The most recent Copilot app version seen for the user that day, with app_version and a sampled_at UTC timestamp. Why this matters Use it to track app rollouts, find users on older versions, and check versions when troubleshooting. Important notes Scope: Enterprise and organization per-user 1-day reports, as well as the daily records in 28-day per-user reports. Aggregate reports don't include it. Missing versions: The field is null or omitted when no app version was seen for the user that day. There is no backfill. Access: Available to enterprise owners, enterprise billing managers, organization owners and users with a custom organization or enterprise role that grants View Copilot Metrics . The Copilot usage metrics policy must be enabled. Visit the Copilot usage metrics API documentation to get started. The post GitHub Copilot app versions now available in the usage metrics API appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "List GitHub Code Quality findings with the GitHub MCP server",
+      "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "published": "2026-12-17T21:38:38+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "The GitHub MCP server now includes a list_code_quality_findings tool, so your AI agents can find and triage GitHub Code Quality findings in a repository without you looking up finding numbers first. With the new tool, agents can: List a repository's open or dismissed code quality findings. Sort findings from newest or oldest and page through the results. Pass a finding to the existing get_code_quality_finding tool for more detail, then work on a fix. For example, you can ask your agent, \"What open code quality findings are there in this repository?\" or \"Show me the 10 most recent code quality findings and fix the first one.\" To use the tool, enable the code_quality toolset in your GitHub MCP server configuration. You also need GitHub Code Quality enabled for your repository and access to view its findings. GitHub Code Quality is available on GitHub Team and GitHub Enterprise Cloud, but not on GitHub Enterprise Server. Learn more about the code_quality toolset and GitHub Code Quality . The post List GitHub Code Quality findings with the GitHub MCP server appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Rerun checks and manage reviews from pull request Overview",
+      "url": "https://blog.github.com/changelog/2026-12-17-pull-request-overview-page-improvements-public-preview/",
+      "published": "2026-12-17T20:17:50+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now rerun failed checks and manage reviews more easily from the new pull request Overview page . \ud83d\udd04 Rerun failed checks from the overview You can now retry a failed GitHub Actions check without opening its details page. On Overview, expand Checks , open the menu next to the failed check, and select Re-run job . The option is available for eligible jobs if you have write access to the repository. \ud83d\udcac Dismiss reviews directly from the review card If you have permission to dismiss a review, you can now do it from the review card in Comments without opening the merge box. Open the More actions menu ( \u2026 ) at the top right of the card, select Dismiss review , and enter a reason. The reason appears on the dismissed review. \ud83d\udd27 Fixes and restored behavior See what changed in the description: select Edited on the pull request description to see earlier versions. The last-edited time is accurate again. Give feedback on a Copilot review: use thumbs up or thumbs down on the review summary to tell us whether the review was helpful. Restore a branch from Activity: the deletion entry shows which branch was deleted. Select Restore on that entry if the option is available. Reviewer suggestions no longer shift the list: the Reviewers list waits for suggestions to load before showing names, so a late suggestion like Copilot won't move a teammate's name just as you click it. \u2728 Try the new Overview page and give feedback The Overview page is available in public preview on GitHub Free, Team, and Enterprise plans. To join, select the \u2728 Try the Overview page button in the header. You can use the same menu to return to the classic Overview page during the preview. Share feedback and report issues in the Overview preview feedback discussion . The post Rerun checks and manage reviews from pull request Overview appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Customize GitHub Copilot in the cloud with dotfiles",
+      "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+      "published": "2026-12-17T17:45:23+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now bring your personal skills, custom agents, and custom instructions into Copilot in the cloud by pushing them to your dotfiles repository. Your customizations follow you across cloud sessions, no matter which client you use to start them, including github.com and GitHub Mobile. Previously, customizations saved in your ~/.copilot directory were only available locally. Skills and agents defined in a repository were available in cloud sessions for that repository, but weren\u2019t personal to you or available across your projects. With dotfiles: Copilot in the cloud reads a .copilot directory from your dotfiles repository, the same repository you may already use for Codespaces dotfiles. Personal skills, custom agents, and custom instructions follow the same folder structure as your local .copilot directory. Your personal skills and custom agents appear in the Installed tab on the Customize page . Custom agents also appear in the agent picker when you start a cloud session from github.com. To get started Create a personal repository for your dotfiles, or use one you already have. For help setting it up, copy the prompt in Personalizing your cloud sessions and run it in a local Copilot session. Go to Copilot in the cloud settings , select your dotfiles repository, and enable Sync your customizations to the cloud . View your synced customizations on the Customize page . This is available now on github.com and GitHub Enterprise Cloud, and will be supported in GitHub Enterprise Server 3.25. The post Customize GitHub Copilot in the cloud with dotfiles appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Secret risk assessments now show enterprise public leaks",
+      "url": "https://blog.github.com/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks/",
+      "published": "2026-12-17T16:46:51+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "You can now see how many secrets GitHub public monitoring has attributed to your enterprise in a secret risk assessment, even if your enterprise doesn't have GitHub Secret Protection. This feature is generally available to GitHub Enterprise Cloud customers, helping you understand your exposure and decide what to do next. Enterprise admins can see the parent enterprise\u2019s count of publicly leaked secrets in an organization\u2019s secret risk assessment. Organization admins and security managers can view secret risk assessments, but need enterprise-level permissions to see public monitoring data. Learn more about secret scanning , public monitoring , and the secret risk assessment . Run a free secret risk assessment to understand your exposure. The post Secret risk assessments now show enterprise public leaks appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "GitHub Code Quality checks billing before you enable it",
+      "url": "https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
+      "published": "2026-12-17T16:20:31+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "On GitHub Team and GitHub Enterprise Cloud, you now need billing set up for your organization or enterprise to enable GitHub Code Quality on private or internal repositories. This check leaves existing settings unchanged. On GitHub Free, Code Quality now skips CodeQL scans on private or internal repositories. Scans can resume with the same settings if you upgrade your organization to a paid plan or make the repository public. If billing blocks you, check your billing settings and try enabling Code Quality again . The post GitHub Code Quality checks billing before you enable it appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "e55136642fc48e1f9f1c542b0c1615cc706c44e9",
+      "title": "Preview public monitoring data before purchasing Secret Protection (#65002)",
+      "url": "https://github.com/github/docs/commit/e55136642fc48e1f9f1c542b0c1615cc706c44e9",
+      "date": "2026-12-17T16:50:49Z",
+      "files": [
+        {
+          "path": "content/code-security/concepts/secret-security/public-monitoring.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/concepts/secret-security/public-monitoring",
+          "additions": 3,
+          "deletions": 3,
+          "patch": "@@ -45,10 +45,10 @@ Public monitoring includes tools to help security teams triage alerts and connec\n \n For API details, see [List public monitoring alerts for an enterprise](/rest/secret-scanning/secret-scanning#list-public-monitoring-alerts-for-an-enterprise). For webhook payload details, see the [`secret_scanning_public_monitoring_alert` event](/webhooks/webhook-events-and-payloads#secret_scanning_public_monitoring_alert).\n \n-For more information about viewing and triaging alerts, see [AUTOTITLE](/code-security/how-tos/view-and-interpret-data/analyze-organization-data/viewing-public-monitoring-alerts).\n+See [AUTOTITLE](/code-security/how-tos/view-and-interpret-data/analyze-organization-data/viewing-public-monitoring-alerts) to learn how to view and triage alerts.\n \n ## Requirements\n \n-To use public monitoring, your enterprise must:\n+To enable public monitoring, your enterprise must have one of the following:\n \n-* Have {% data variables.product.prodname_GH_advanced_security %} or {% data variables.product.prodname_GH_secret_protection %} enabled\n+{% data reusables.secret-scanning.public-monitoring-license-requirements %}"
+        },
+        {
+          "path": "content/code-security/how-tos/secure-at-scale/configure-enterprise-security/manage-your-coverage/enabling-public-monitoring-for-your-enterprise.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-enterprise-security/manage-your-coverage/enabling-public-monitoring-for-your-enterprise",
+          "additions": 5,
+          "deletions": 4,
+          "patch": "@@ -4,7 +4,7 @@ shortTitle: Enable public monitoring\n intro: 'Start detecting secrets your enterprise members leak in public repositories outside your enterprise''s boundaries.'\n versions:\n   feature: secret-scanning-public-monitoring\n-permissions: Enterprise owners and enterprise security managers can enable public monitoring for their enterprise.\n+permissions: Enterprise owners, enterprise security managers, and users with permission to manage enterprise security products can enable public monitoring for their enterprise.\n contentType: how-tos\n docsTeamMetrics:\n   - secret-protection\n@@ -14,10 +14,11 @@ category:\n \n ## Prerequisites\n \n-Before enabling public monitoring, ensure your enterprise has:\n+Before enabling public monitoring, ensure your enterprise has one of the following:\n \n-* {% data variables.product.prodname_GH_advanced_security %} or {% data variables.product.prodname_GH_secret_protection %} enabled\n-* For {% data variables.enterprise.data_residency %} enterprises, we strongly recommend at least one verified domain configured, since it's the only method available to receive attributed alerts. See [AUTOTITLE](/admin/configuring-settings/configuring-user-applications-for-your-enterprise/verifying-or-approving-a-domain-for-your-enterprise).\n+{% data reusables.secret-scanning.public-monitoring-license-requirements %}\n+\n+If your enterprise uses {% data variables.enterprise.data_residency %}, we strongly recommend configuring at least one verified domain. Verified do"
+        },
+        {
+          "path": "content/code-security/tutorials/secure-your-organization/interpret-secret-risk-assessment.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/tutorials/secure-your-organization/interpret-secret-risk-assessment",
+          "additions": 15,
+          "deletions": 2,
+          "patch": "@@ -35,12 +35,25 @@ You must generate a {% data variables.product.prodname_secret_risk_assessment %}\n Once your assessment completes, review the key metrics at the top of the dashboard:\n \n * **Total secrets**: Total number of secret leaks found across your organization\n-* **Public leaks**: Distinct secrets found in **public** repositories\n+* **Public leaks**: Distinct secrets found in your organization's **public** repositories\n+{%- ifversion secret-scanning-public-monitoring %}\n+* **Enterprise public leaks**: Number of open public monitoring alerts for secrets leaked in public repositories and attributed to your organization's enterprise\n+{%- endif %}\n * **Preventable leaks**: Leaks that push protection could have prevented\n \n+{% ifversion secret-scanning-public-monitoring %}\n+\n+To see **Enterprise public leaks** in an organization's assessment, you must be an enterprise owner, an enterprise security manager, or a user with permission to manage enterprise security products. The count is for the whole enterprise, not just the organization you're viewing.\n+\n+If your enterprise doesn't use {% data variables.enterprise.data_residency %}, you can preview the count before purchasing {% data variables.product.prodname_GH_secret_protection %}. If your enterprise uses {% data variables.enterprise.data_residency %}, you can't preview the count before purchase. Your tenant doesn't receive public monitoring alerts until you enable public monitoring.\n+\n+To view and manage individual aler"
+        }
+      ]
+    },
+    {
+      "sha": "5e9070d76eb8e49157b8561b7d7c9d40eb4c9e5a",
+      "title": "document billing prerequisites for enabling code quality (#65247)",
+      "url": "https://github.com/github/docs/commit/5e9070d76eb8e49157b8561b7d7c9d40eb4c9e5a",
+      "date": "2026-12-17T16:22:37Z",
+      "files": [
+        {
+          "path": "content/code-security/how-tos/maintain-quality-code/enable-code-quality.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/maintain-quality-code/enable-code-quality",
+          "additions": 18,
+          "deletions": 0,
+          "patch": "@@ -21,7 +21,9 @@ You can enable {% data variables.product.prodname_code_quality_short %} for a si\n \n ## Prerequisites\n \n+* The repository must belong to an organization. Personal repositories (public or private) cannot enable {% data variables.product.prodname_code_quality_short %}.\n * An enterprise owner must have allowed {% data variables.product.prodname_code_quality_short %} in your enterprise. See [AUTOTITLE](/code-security/how-tos/secure-at-scale/configure-enterprise-security/configure-specific-tools/allow-github-code-quality-in-enterprise).\n+* To enable {% data variables.product.prodname_code_quality_short %} on a private or internal repository, your organization must be on {% data variables.product.prodname_team %} or {% data variables.product.prodname_ghe_cloud %} with active billing set up for your organization or enterprise. Public repositories owned by organizations can enable {% data variables.product.prodname_code_quality_short %} without a paid plan or an active billing path. See [AUTOTITLE](/billing/concepts/product-billing/github-code-quality).\n * {% data variables.product.prodname_actions %} must be enabled because {% data variables.product.prodname_code_quality_short %} uses actions to run each {% data variables.product.prodname_codeql %} analysis.\n * To get the full benefit of the feature, your repository should include one of the languages supported for quality analysis by {% data variables.product.prodname_codeql %}. See [Supported languages](/code-secu"
+        },
+        {
+          "path": "content/code-security/how-tos/maintain-quality-code/fix-backlog-findings.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/maintain-quality-code/fix-backlog-findings",
+          "additions": 2,
+          "deletions": 0,
+          "patch": "@@ -32,6 +32,8 @@ For information on resolving {% data variables.code-quality.recent_suggestions %\n \n You can resolve findings individually or assign multiple findings to {% data variables.product.prodname_copilot_short %}.\n \n+To use **Assign to {% data variables.product.prodname_copilot_short %}**, your organization or enterprise must have active billing set up for {% data variables.product.prodname_code_quality_short %}. If billing blocks AI usage, **Assign to {% data variables.product.prodname_copilot_short %}** is unavailable. You can still view and dismiss findings. See [AUTOTITLE](/billing/concepts/product-billing/github-code-quality).\n+\n ### Resolving a single finding\n \n {% data reusables.code-quality.dashboard-navigation-repo %}"
+        },
+        {
+          "path": "content/code-security/how-tos/maintain-quality-code/fix-findings-in-recent-merges.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/code-security/how-tos/maintain-quality-code/fix-findings-in-recent-merges",
+          "additions": 2,
+          "deletions": 0,
+          "patch": "@@ -46,6 +46,8 @@ You can delegate remediation work to {% data variables.product.prodname_copilot_\n You need a {% data variables.product.prodname_copilot_short %} license to assign work to {% data variables.copilot.copilot_cloud_agent %}.\n <br><a href=\"https://github.com/features/copilot/plans?ref_product=copilot&ref_type=purchase&ref_style=button&utm_campaign=code-quality-ga-july-2026&utm_medium=docs&utm_source=docs-fix-findings-merge-copilot-signup\" target=\"_blank\" class=\"btn btn-primary mt-3 mr-3 no-underline\"><span>Sign up for {% data variables.product.prodname_copilot_short %}</span> {% octicon \"link-external\" height:16 aria-label=\"link-external\" %}</a>\n \n+Your organization or enterprise must also have active billing set up for {% data variables.product.prodname_code_quality_short %}. If billing blocks AI usage, **Assign to {% data variables.product.prodname_copilot_short %}** is unavailable. You can still view findings and open a pull request yourself. See [AUTOTITLE](/billing/concepts/product-billing/github-code-quality).\n+\n 1. Select the file or files you want to include for the fix, then click **Assign to {% data variables.product.prodname_copilot_short %}**.\n 1. There is a delay while {% data variables.product.prodname_copilot_short %} sets up the work. When the pull request is open and work is in progress, a banner is displayed with a link to the pull request.\n 1. Track {% data variables.product.prodname_copilot_short %}'s work:"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-18T07:42:04.402197+00:00"
+}
