@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-23",
+  "since": "2026-12-22T08:24:36.564243+00:00",
+  "summary": "### TL;DR\n- Secret scanning now detects **Confluent Cloud API secrets** (`confluent_cloud_api_secret`), and push protection **blocks them by default**. [Source](https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/)\n- Enterprise **Public monitoring** now shows alerts for generic secrets that aren't tied to a provider, such as private keys and database connection strings. You may see a jump in alerts that includes older detections. [Source](https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/)\n\n### Action required\nNothing this time.\n\nTwo operational notes are worth passing on, though neither has a deadline:\n- **Confluent push protection is on by default.** Commits containing Confluent Cloud API secrets will now be blocked in any repository with secret scanning enabled, including free public repositories. Developers or automation that commit these secrets will see pushes rejected. [Source](https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/)\n- **Expect more Public monitoring alerts.** The new alerts can include secrets detected as far back as when you enabled public monitoring, even if nothing new has leaked. Plan triage capacity for this. [Source](https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/)\n\n### Security improvements\n- **New secret scanning detector for Confluent** ([source](https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/)):\n  - Secret type: `confluent_cloud_api_secret`\n  - User alerts notify you when the secret is found in your repository.\n  - Partner alerts notify Confluent when the secret is found in a public repository, through the secret scanning partnership program.\n  - Push protection blocks it by default.\n  - Free for public repositories. Available for organization-owned private and internal repositories with GitHub Secret Protection.\n- **Generic-pattern alerts in Public monitoring** ([source](https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/)):\n  - The enterprise \"Public monitoring\" view now covers secrets that aren't tied to a specific provider, such as private keys and database connection strings.\n  - Available at no extra cost to GitHub Enterprise Cloud customers with GitHub Secret Protection or GitHub Advanced Security.\n\n### Docs changes worth reading\nNo documentation changes were reported in this period.",
+  "note": null,
+  "changelog": [
+    {
+      "title": "Secret scanning adds a detector for Confluent",
+      "url": "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/",
+      "published": "2026-12-22T17:07:53+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "This update expands secret scanning's detection coverage: New detector: Secret scanning now alerts you when it detects Confluent Cloud API secrets in your repositories. Push protection by default: Push protection now blocks commits that contain Confluent Cloud API secrets by default. Detectors added Provider Secret type Confluent confluent_cloud_api_secret Partner alerts notify the secret issuer when a secret is found in a public repository through the secret scanning partnership program . User alerts notify you when a secret is found in your repository. Push protection defaults expanded The following detector is now included in push protection by default. Repositories with secret scanning enabled, including free public repositories, will have commits containing this secret automatically blocked. Provider Secret type Confluent confluent_cloud_api_secret These updates are free for public repositories and available for organization-owned private and internal repositories with GitHub Secret Protection. Learn more Learn more about secret scanning and see the full list of supported secrets . The post Secret scanning adds a detector for Confluent appeared first on The GitHub Blog ."
+    },
+    {
+      "title": "Public monitoring adds alerts for generic patterns",
+      "url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/",
+      "published": "2026-12-22T17:03:34+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "In your enterprise\u2019s \"Public monitoring\" view, you can now see alerts for secrets that aren\u2019t tied to a specific provider, such as private keys and database connection strings. If you already use public monitoring, you may see more alerts even if there haven\u2019t been any new leaks. These alerts can include secrets detected as far back as when you enabled public monitoring. Public monitoring is available at no additional cost to GitHub Enterprise Cloud customers with GitHub Secret Protection or GitHub Advanced Security. Learn more about viewing and managing public monitoring alerts . The post Public monitoring adds alerts for generic patterns appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [],
+  "generated_at": "2026-12-23T08:15:37.137282+00:00"
+}
