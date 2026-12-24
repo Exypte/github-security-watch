@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-24",
+  "since": "2026-12-23T08:15:37.137282+00:00",
+  "summary": null,
+  "note": "AI summary unavailable: AuthenticationError: 401 invalid x-api-key (request_id: req_011CiLDYKgm348Q6gAqtLT7x, path: /v1/messages, type: authentication_error)",
+  "changelog": [
+    {
+      "title": "Secret scanning adds CrowdStrike and GoDaddy detectors",
+      "url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/",
+      "published": "2026-12-23T18:35:45+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "This update expands secret scanning's detection coverage: New detectors: Secret scanning now alerts you when it detects CrowdStrike CIDs, CrowdStrike Falcon tokens, and GoDaddy personal access tokens in your repositories. Push protection by default: When push protection is enabled, it now blocks Buildkite, Cloudflare, Docker, Firebase, Flickr, GitLab, and Siemens secrets by default. Detectors added Provider Secret type CrowdStrike crowdstrike_cid CrowdStrike crowdstrike_falcon GoDaddy godaddy_personal_access_token Partner alerts notify the secret issuer when a secret is found in a public repository through the secret scanning partnership program . User alerts notify you when a secret is found in your repository. Push protection defaults expanded The following detectors are now included in push protection by default. When push protection is enabled, commits that contain these secrets are blocked. Provider Secret type Buildkite buildkite_user_access_token Cloudflare cloudflare_access_service_token Docker docker_swarm_unlock_key Firebase firebase_cloud_messaging_server_key Flickr flickr_api_key GitLab gitlab_pipeline_trigger_token Siemens siemens_code_token These updates are free for public repositories and available for organization-owned private and internal repositories with GitHub Secret Protection. Learn more Learn more about secret scanning and see the full list of supported secrets . The post Secret scanning adds CrowdStrike and GoDaddy detectors appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [
+    {
+      "sha": "24f28346f249ceb59111a5f193fadd61088de7a3",
+      "title": "Use consistent spacing between numbers and file size units (#65354)",
+      "url": "https://github.com/github/docs/commit/24f28346f249ceb59111a5f193fadd61088de7a3",
+      "date": "2026-12-23T14:13:32Z",
+      "files": [
+        {
+          "path": "content/actions/reference/workflows-and-actions/dependency-caching.md",
+          "status": "modified",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
+          "additions": 5,
+          "deletions": 5,
+          "patch": "@@ -374,17 +374,17 @@ For more information, see:\n * [AUTOTITLE](/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#managing-github-actions-cache-storage-for-your-organization)\n * [AUTOTITLE](/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise#artifact-and-log-retention)\n \n-Usage of additional storage is also controlled by budgets set for {% data variables.product.prodname_actions %} or the Actions Cache Storage SKU. If you have limits configured, and you exceed a budget, your cache will become read-only until your billing status is resolved, or your usage goes beneath the free limit of 10GB by caches expiring or being explicitly deleted. For more information on how to set up budgets, see [AUTOTITLE](/billing/how-tos/set-up-budgets).\n+Usage of additional storage is also controlled by budgets set for {% data variables.product.prodname_actions %} or the Actions Cache Storage SKU. If you have limits configured, and you exceed a budget, your cache will become read-only until your billing status is resolved, or your usage goes beneath the free limit of 10 GB by caches expiring or being explicitly deleted. For more information on how to set up budgets, see [AUTOTITLE](/billing/how-tos/set-up-budgets).\n \n-Setting your Actions Cache Storage SKU budgets lower than the total cost of using your configured storage over your billing period can lead to your cache frequ"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-24T08:14:31.251717+00:00"
+}
