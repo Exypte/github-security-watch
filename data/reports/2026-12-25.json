@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-25",
+  "since": "2026-12-24T08:14:31.251717+00:00",
+  "summary": null,
+  "note": "AI summary unavailable: AuthenticationError: 401 invalid x-api-key (request_id: req_011CiN8cwd3HVRmFkZ7zDzHk, path: /v1/messages, type: authentication_error)",
+  "changelog": [
+    {
+      "title": "Automations cron trigger and more in Copilot for JetBrains",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "published": "2026-12-24T19:35:18+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "This update brings inline chat handoff, more scheduling options for automations, and new ways to start remote sessions in GitHub Copilot for JetBrains. It also adds MCP elicitation support and lets you exclude internal hosts from the custom HTTP proxy. What's new Continue an inline chat in Copilot Chat Select Continue in Chat to move an active conversation from inline chat to Copilot Chat. Any changes you haven't accepted move with the conversation, and inline chat sessions stay in your chat history so you can revisit them later. Schedule and stop automations in preview You can use a cron trigger to schedule a task at specific times, and stop an active run from its run details. Start sessions from either side of a remote connection You can start a chat session directly in a connected remote environment if the remote host permits it. With remote access enabled, other Copilot clients can also start sessions on your computer. The \"Allow creating new sessions\" setting is on by default, and those sessions appear as shared after the first message arrives. Review agent requests When Copilot asks to run a tool, choose Comment to decline the request and provide feedback, or Copy Command to copy the command for review. Respond to MCP elicitation requests When an MCP server asks for input during a tool call, Copilot agent shows the request in the conversation. You can submit your response in a form in chat or follow a link to respond in your browser. You can also cancel or decline the request. Exclude internal hosts from the custom HTTP proxy In Settings > GitHub Copilot > Network , add hosts to \"No proxy for\" so Copilot connects to them directly. This lets you reach internal hosts such as MCP servers while keeping the custom HTTP proxy configured for other hosts. User experience enhancements Chat and settings updates make common actions easier to find: Find Autopilot in the Copilot agent mode picker. The permissions picker still offers Manual Approvals and Allow All with clearer descriptions. Select Try again to reconnect a remote environment without losing the active conversation. Use Load Copilot Sessions under Tools > GitHub Copilot to bring previously missing sessions into the current project's chat history. Quality improvements This release makes inline change review more reliable after repeated edits and when you reopen edited files. It also restores keyboard navigation to chat actions and makes text easier to read when your IDE theme and editor color scheme differ. Changed Assisted approvals are now generally available for Copilot agent sessions. Shared remote access sessions stay available after an IDE restart and resume when another device opens them, without reopening at startup. Enabling sandbox in enterprise managed settings now disables the local harness. Try it out We encourage you to try out the latest version of the GitHub Copilot plugin and share your feedback. Your input is invaluable in helping us refine and improve the product. Share your feedback Your feedback drives improvements. We\u2019d love to hear about your experience in the following channels: In-product feedback: Use the feedback options within your IDE. Feedback repository: Share your thoughts in the GitHub Copilot for JetBrains IDEs issues . The post Automations cron trigger and more in Copilot for JetBrains appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [],
+  "generated_at": "2026-12-25T08:31:11.441274+00:00"
+}
