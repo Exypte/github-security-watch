@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-27",
+  "since": "2026-12-26T08:05:17.686453+00:00",
+  "summary": null,
+  "note": "AI summary unavailable: AuthenticationError: 401 invalid x-api-key (request_id: req_011CiRtPLZQdRuCxJa3C6nUY, path: /v1/messages, type: authentication_error)",
+  "changelog": [
+    {
+      "title": "Secret scanning adds Anthropic and Baseten detectors",
+      "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "published": "2026-12-26T20:43:11+00:00",
+      "labels": [
+        "actions",
+        "application-security",
+        "supply-chain-security"
+      ],
+      "text": "This update expands secret scanning's detection coverage: New detectors: Secret scanning now alerts you when it detects Anthropic OAuth tokens and client secrets, Baseten API keys, LogicMonitor SCIM tokens, and Stone Pagamentos Transactional PRD API keys in your repositories. Push protection by default: When push protection is enabled, it now blocks Anthropic OAuth tokens and client secrets by default. Secret scanning partner When a Baseten API key is found in a public repository, GitHub reports it to Baseten through the secret scanning partnership program so the key can be revoked or rotated. Provider Secret type Baseten baseten_api_key Detectors added Provider Secret type Anthropic anthropic_oauth_access_token Anthropic anthropic_oauth_client_secret Anthropic anthropic_oauth_refresh_token Baseten baseten_api_key LogicMonitor logicmonitor_scim_token STONE PAGAMENTOS S.A. transactional_prd_api_key Partner alerts notify the secret issuer when a secret is found in a public repository through the secret scanning partnership program . User alerts notify you when a secret is found in your repository. Push protection defaults expanded The following detectors are now included in push protection by default. When push protection is enabled, commits that contain these secrets are blocked. Provider Secret type Anthropic anthropic_oauth_access_token Anthropic anthropic_oauth_client_secret Anthropic anthropic_oauth_refresh_token These updates are free for public repositories and available for organization-owned private and internal repositories with GitHub Secret Protection. Learn more Learn more about secret scanning and see the full list of supported secrets . The post Secret scanning adds Anthropic and Baseten detectors appeared first on The GitHub Blog ."
+    }
+  ],
+  "docs": [],
+  "generated_at": "2026-12-27T08:06:53.976842+00:00"
+}
